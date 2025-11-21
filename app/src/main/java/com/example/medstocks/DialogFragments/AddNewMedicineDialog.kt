@@ -3,6 +3,7 @@ package com.example.medstocks.DialogFragments
 import android.app.DatePickerDialog
 import android.app.Dialog
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -29,15 +30,16 @@ class AddNewMedicineDialog : DialogFragment() {
         savedInstanceState: Bundle?
     ): View? {
         val view = inflater.inflate(R.layout.fragment_add_new_medicine_dialog, container, false)
-        val dialog = getDialog()
+        val dialog = dialog
         if (dialog != null) {
-            dialog.getWindow()?.setBackgroundDrawableResource(android.R.color.transparent)
+            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         }
 
         loadExistingMedicines()
 
         val medicineNameInput = view.findViewById<EditText>(R.id.medicineNameInput)
         val medicineCompanyNameInput = view.findViewById<EditText>(R.id.medicineCompanyInput)
+        val medicinePriceInput = view.findViewById<EditText>(R.id.medicinePriceInput)
         medicineExpiryDateInput = view.findViewById(R.id.medicineExpiryDateInput)
         val medicineQuantityInput = view.findViewById<EditText>(R.id.medicineQuantityInput)
         val saveNewMedicineButton = view.findViewById<Button>(R.id.saveNewMedicineButton)
@@ -49,6 +51,7 @@ class AddNewMedicineDialog : DialogFragment() {
         saveNewMedicineButton.setOnClickListener {
             val medicineName = medicineNameInput.text.toString().trim()
             val medicineCompanyName = medicineCompanyNameInput.text.toString().trim()
+            val medicinePriceText = medicinePriceInput.text.toString().trim()
             val medicineExpiryDate = medicineExpiryDateInput.text.toString().trim()
             val medicineQuantityText = medicineQuantityInput.text.toString().trim()
 
@@ -68,11 +71,22 @@ class AddNewMedicineDialog : DialogFragment() {
                 return@setOnClickListener
             }
 
+            if (medicinePriceText.isEmpty()) {
+                Toast.makeText(requireContext(), "Please enter price per unit", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             try {
                 val medicineQuantity = medicineQuantityText.toLong()
+                val medicinePrice = medicinePriceText.toDouble()
 
                 if (medicineQuantity <= 0) {
                     Toast.makeText(requireContext(), "Quantity must be greater than 0", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+
+                if (medicinePrice < 0.0) {
+                    Toast.makeText(requireContext(), "Price cannot be negative", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
 
@@ -91,7 +105,8 @@ class AddNewMedicineDialog : DialogFragment() {
                     medicineName,
                     medicineQuantity,
                     medicineExpiryDate,
-                    medicineCompanyName
+                    medicineCompanyName,
+                    medicinePrice
                 )
 
                 AddMedicineToDB().addMedicineToDB(medicine)
@@ -99,7 +114,7 @@ class AddNewMedicineDialog : DialogFragment() {
                 dismiss()
 
             } catch (e: NumberFormatException) {
-                Toast.makeText(requireContext(), "Please enter a valid quantity", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Please enter a valid quantity or price", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -111,6 +126,13 @@ class AddNewMedicineDialog : DialogFragment() {
         getMedicinesFromDB.getMedicinesFromDB(object : GetMedicinesFromDB.onMedicinesLoadedListener {
             override fun onMedicinesLoaded(medicines: ArrayList<Medicine>) {
                 existingMedicines = medicines
+            }
+
+            override fun onMedicinesLoadFailed(errorMessage: String) {
+                // Handle failure to fetch medicines gracefully
+                Toast.makeText(requireContext(), "Failed to load medicines: $errorMessage", Toast.LENGTH_LONG).show()
+                Log.e("GetMedicinesFromDB", "onMedicinesLoadFailed: $errorMessage")
+                // existingMedicines remains an empty list so checks relying on it won't crash
             }
         })
     }
@@ -152,20 +174,21 @@ class AddNewMedicineDialog : DialogFragment() {
     override fun onStart() {
         super.onStart()
 
-        val dialog: Dialog? = getDialog()
+        val dialog: Dialog? = dialog
 
         if (dialog != null) {
-            val window = dialog.getWindow()
+            val window = dialog.window
             if (window != null) {
                 window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                 window.setGravity(Gravity.CENTER)
 
-                val params = window.getAttributes()
+                val params = window.attributes
                 params.width = WindowManager.LayoutParams.MATCH_PARENT
                 params.height = WindowManager.LayoutParams.WRAP_CONTENT
                 params.horizontalMargin = 0f
                 params.verticalMargin = 0f
 
+                window.attributes = params
                 window.setWindowAnimations(R.style.DialogAnimation)
             }
         }

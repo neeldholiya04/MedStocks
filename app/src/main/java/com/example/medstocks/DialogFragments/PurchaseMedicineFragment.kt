@@ -3,6 +3,7 @@ package com.example.medstocks.DialogFragments
 import android.app.DatePickerDialog
 import android.app.Dialog
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -32,9 +33,9 @@ class PurchaseMedicineFragment : DialogFragment() {
     ): View? {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_purchase_medicine, container, false)
-        val dialog = getDialog()
+        val dialog = dialog
         if (dialog != null) {
-            dialog.getWindow()?.setBackgroundDrawableResource(android.R.color.transparent)
+            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         }
 
         val bundle = arguments
@@ -43,6 +44,7 @@ class PurchaseMedicineFragment : DialogFragment() {
         val medicineCompanyName = bundle?.getString("medicineCompanyName")
 
         val medicineQuantityInput = view.findViewById<EditText>(R.id.medicineQuantityInput)
+        val medicinePriceInput = view.findViewById<EditText>(R.id.medicinePriceInput)
         medicineExpiryDateInput = view.findViewById<EditText>(R.id.medicineExpiryDateInput)
         val purchaseMedicineButton = view.findViewById<Button>(R.id.purchaseMedicineButton)
 
@@ -56,6 +58,7 @@ class PurchaseMedicineFragment : DialogFragment() {
 
         purchaseMedicineButton.setOnClickListener {
             val medicineQuantityText = medicineQuantityInput.text.toString().trim()
+            val medicinePriceText = medicinePriceInput.text.toString().trim()
             val medicineExpiryDate = medicineExpiryDateInput.text.toString().trim()
 
             // Validation
@@ -100,12 +103,20 @@ class PurchaseMedicineFragment : DialogFragment() {
                     // Create new batch
                     if (currentMedicine != null) {
                         val uniqueId = generateUniqueId()
+
+                        val priceToUse = try {
+                            if (medicinePriceText.isNotEmpty()) medicinePriceText.toDouble() else currentMedicine!!.pricePerUnit
+                        } catch (e: NumberFormatException) {
+                            currentMedicine!!.pricePerUnit
+                        }
+
                         val newMedicine = Medicine(
                             uniqueId,
                             currentMedicine!!.name,
                             medicineQuantityNew,
                             medicineExpiryDate,
-                            currentMedicine!!.companyName
+                            currentMedicine!!.companyName,
+                            priceToUse
                         )
                         AddMedicineToDB().addMedicineToDB(newMedicine)
                         Toast.makeText(
@@ -141,6 +152,12 @@ class PurchaseMedicineFragment : DialogFragment() {
                 // Find the current medicine
                 currentMedicine = medicines.find { it.id == currentMedicineId }
             }
+
+            override fun onMedicinesLoadFailed(errorMessage: String) {
+                Toast.makeText(requireContext(), "Failed to load medicines: $errorMessage", Toast.LENGTH_LONG).show()
+                Log.e("GetMedicinesFromDB", "onMedicinesLoadFailed: $errorMessage")
+                // existingMedicines remains empty and currentMedicine stays null
+            }
         })
     }
 
@@ -158,7 +175,7 @@ class PurchaseMedicineFragment : DialogFragment() {
 
     private fun normalizeName(name: String): String {
         return name.trim()
-            .toLowerCase(Locale.getDefault())
+            .lowercase(Locale.getDefault())
             .replace(Regex("\\s+"), " ")
     }
 
@@ -206,20 +223,21 @@ class PurchaseMedicineFragment : DialogFragment() {
     override fun onStart() {
         super.onStart()
 
-        val dialog: Dialog? = getDialog()
+        val dialog: Dialog? = dialog
 
         if (dialog != null) {
-            val window = dialog.getWindow()
+            val window = dialog.window
             if (window != null) {
                 window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                 window.setGravity(Gravity.CENTER)
 
-                val params = window.getAttributes()
+                val params = window.attributes
                 params.width = WindowManager.LayoutParams.MATCH_PARENT
                 params.height = WindowManager.LayoutParams.WRAP_CONTENT
                 params.horizontalMargin = 0f
                 params.verticalMargin = 0f
 
+                window.attributes = params
                 window.setWindowAnimations(R.style.DialogAnimation)
             }
         }

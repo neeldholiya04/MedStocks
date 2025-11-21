@@ -28,11 +28,14 @@ class GetMedicinesFromDB {
                 callback.onMedicinesLoaded(medicines)
             }
             override fun onCancelled(error: DatabaseError) {
+                // Notify caller about failure so loader can be hidden and appropriate UI shown
+                callback.onMedicinesLoadFailed(error.message)
             }
         })
     }
 
     interface onMedicinesLoadedListener {
         fun onMedicinesLoaded(medicines: ArrayList<Medicine>)
+        fun onMedicinesLoadFailed(errorMessage: String)
     }
 }

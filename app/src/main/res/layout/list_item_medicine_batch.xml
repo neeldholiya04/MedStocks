@@ -113,7 +113,7 @@
                 style="@style/Widget.MedStocks.Button.Small"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
                 android:text="@string/add_to_cart"
                 app:backgroundTint="@color/primary" />
@@ -123,7 +123,7 @@
                 style="@style/Widget.MedStocks.Button.Small"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
                 android:text="@string/sell"
                 app:backgroundTint="@color/accent" />
@@ -133,7 +133,7 @@
                 style="@style/Widget.MedStocks.Button.Small"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
                 android:text="@string/purchase"
                 app:backgroundTint="@color/success" />
@@ -141,8 +141,8 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/batchDeleteButton"
                 style="@style/Widget.MedStocks.Button.Icon"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:contentDescription="@string/delete"
                 app:icon="@drawable/ic_delete"
                 app:iconTint="@color/danger" />

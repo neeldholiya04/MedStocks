@@ -50,11 +50,14 @@
         android:gravity="end"
         android:text="@string/col_value" />
 
+    <!-- Deliberately unlabelled: the column is only wide enough for the overflow
+         icon, and "Actions" ellipsises to "ACTIO..." at that width. -->
     <TextView
         style="@style/Text.MedStocks.TableHeader"
         android:layout_width="@dimen/col_actions_width"
         android:layout_height="wrap_content"
+        android:contentDescription="@string/col_actions"
         android:gravity="end"
-        android:text="@string/col_actions" />
+        android:text="" />
 
 </LinearLayout>

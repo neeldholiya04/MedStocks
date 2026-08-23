@@ -95,12 +95,20 @@
         <item name="iconTint">@color/danger</item>
     </style>
 
+    <!-- Three of these share a row with a delete button, so the default 16dp of
+         horizontal padding has to go or "Purchase" wraps and clips. -->
     <style name="Widget.MedStocks.Button.Small" parent="Widget.MedStocks.Button">
         <item name="android:minHeight">40dp</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:textSize">12sp</item>
         <item name="cornerRadius">12dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:maxLines">1</item>
     </style>
 
     <style name="Widget.MedStocks.Button.Icon" parent="Widget.Material3.Button.IconButton">

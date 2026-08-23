@@ -33,6 +33,8 @@ import com.example.medstocks.DialogFragments.SortOptionsSheet
 import com.example.medstocks.FirebaseOperations.GetMedicinesFromDB
 import com.example.medstocks.Models.Medicine
 import com.example.medstocks.Utils.CartManager
+import com.example.medstocks.Utils.InventoryFilter
+import com.example.medstocks.Utils.InventoryFilters
 import com.example.medstocks.Utils.InventorySorter
 import com.example.medstocks.Utils.InventoryStats
 import com.example.medstocks.Utils.SortOption
@@ -54,6 +56,8 @@ class MainActivity :
     private lateinit var emptyStateTitle: TextView
     private lateinit var emptyStateBody: TextView
     private lateinit var resultSummary: TextView
+    private lateinit var clearFilterButton: TextView
+    private lateinit var expiringTile: View
     private lateinit var cardAdapter: GroupedMedicineListAdapter
     private lateinit var tableAdapter: MedicineTableAdapter
 
@@ -73,6 +77,7 @@ class MainActivity :
     private var searchQuery: String = ""
     private var sortOption: SortOption = SortOption.DEFAULT
     private var viewMode: ViewMode = ViewMode.CARDS
+    private var inventoryFilter: InventoryFilter = InventoryFilter.ALL
     private var hasLoaded: Boolean = false
 
     private val medicineStream = GetMedicinesFromDB()
@@ -148,10 +153,12 @@ class MainActivity :
         emptyStateTitle = findViewById(R.id.emptyStateTitle)
         emptyStateBody = findViewById(R.id.emptyStateBody)
         resultSummary = findViewById(R.id.resultSummary)
+        clearFilterButton = findViewById(R.id.clearFilterButton)
 
         statMedicines = findViewById(R.id.statMedicinesValue)
         statUnits = findViewById(R.id.statUnitsValue)
         statExpiring = findViewById(R.id.statExpiringValue)
+        expiringTile = findViewById(R.id.statExpiringTile)
     }
 
     private fun setUpSearch() {
@@ -188,6 +195,23 @@ class MainActivity :
 
         findViewById<MaterialButton>(R.id.newMedicineButton).setOnClickListener {
             AddNewMedicineDialog().show(supportFragmentManager, "AddNewMedicineDialog")
+        }
+
+        // The Expiring tile doubles as a filter: tap to see only what is
+        // approaching expiry, tap again (or "Show all") to go back.
+        expiringTile.setOnClickListener {
+            inventoryFilter = if (inventoryFilter == InventoryFilter.EXPIRING) {
+                InventoryFilter.ALL
+            } else {
+                InventoryFilter.EXPIRING
+            }
+            render()
+            medicineList.scrollToPosition(0)
+            medicineTable.scrollToPosition(0)
+        }
+        clearFilterButton.setOnClickListener {
+            inventoryFilter = InventoryFilter.ALL
+            render()
         }
 
         cartBadge = findViewById(R.id.cartBadge)
@@ -231,42 +255,66 @@ class MainActivity :
 
     /** The single place where filtering, sorting, grouping and stats happen. */
     private fun render() {
-        val filtered = InventorySorter.filter(allMedicines, searchQuery)
+        // Expired batches with no stock left never reach the list or the counts.
+        val stocked = InventoryFilters.stocked(allMedicines)
+        val scoped = InventoryFilters.apply(stocked, inventoryFilter)
+        val filtered = InventorySorter.filter(scoped, searchQuery)
 
         cardAdapter.submit(InventorySorter.group(filtered, sortOption))
         tableAdapter.submit(InventorySorter.sortBatches(filtered, sortOption))
 
-        renderStats(InventoryStats.from(allMedicines))
-        renderSummary(filtered.size)
+        renderStats(InventoryStats.from(stocked))
+        renderSummary(filtered.size, stocked.size)
         renderEmptyState(filtered.isEmpty())
     }
 
     private fun renderStats(stats: InventoryStats) {
         statMedicines.text = stats.distinctMedicines.toString()
         statUnits.text = stats.units.toString()
-        statExpiring.text = (stats.expiringSoon + stats.expired).toString()
+        // Approaching expiry only, matching what tapping the tile filters to.
+        statExpiring.text = stats.expiringSoon.toString()
+        expiringTile.isSelected = inventoryFilter == InventoryFilter.EXPIRING
+        expiringTile.setBackgroundResource(
+            if (inventoryFilter == InventoryFilter.EXPIRING) R.drawable.bg_header_tile_active
+            else R.drawable.bg_header_tile
+        )
     }
 
-    private fun renderSummary(matchCount: Int) {
+    private fun renderSummary(matchCount: Int, totalCount: Int) {
         val order = getString(sortOption.labelRes)
-        resultSummary.text = if (searchQuery.isBlank()) {
-            "${allMedicines.size} batches  •  $order"
+        val scopeLabel = if (inventoryFilter == InventoryFilter.EXPIRING) {
+            getString(R.string.filter_expiring_label)
         } else {
-            "$matchCount of ${allMedicines.size} batches  •  $order"
+            getString(R.string.filter_all_label)
         }
+        val showingEverything = searchQuery.isBlank() && inventoryFilter == InventoryFilter.ALL
+        resultSummary.text = if (showingEverything) {
+            "$totalCount $scopeLabel  •  $order"
+        } else {
+            "$matchCount of $totalCount $scopeLabel  •  $order"
+        }
+        clearFilterButton.visibility =
+            if (inventoryFilter == InventoryFilter.ALL) View.GONE else View.VISIBLE
     }
 
     private fun renderEmptyState(isEmpty: Boolean) {
         val showEmpty = isEmpty && hasLoaded
         emptyStateView.visibility = if (showEmpty) View.VISIBLE else View.GONE
         if (showEmpty) {
-            val searching = searchQuery.isNotBlank()
-            emptyStateTitle.setText(
-                if (searching) R.string.empty_search_title else R.string.empty_inventory_title
-            )
-            emptyStateBody.setText(
-                if (searching) R.string.empty_search_body else R.string.empty_inventory_body
-            )
+            when {
+                inventoryFilter == InventoryFilter.EXPIRING -> {
+                    emptyStateTitle.setText(R.string.empty_expiring_title)
+                    emptyStateBody.setText(R.string.empty_expiring_body)
+                }
+                searchQuery.isNotBlank() -> {
+                    emptyStateTitle.setText(R.string.empty_search_title)
+                    emptyStateBody.setText(R.string.empty_search_body)
+                }
+                else -> {
+                    emptyStateTitle.setText(R.string.empty_inventory_title)
+                    emptyStateBody.setText(R.string.empty_inventory_body)
+                }
+            }
         }
         applyViewMode(hideContent = showEmpty)
     }

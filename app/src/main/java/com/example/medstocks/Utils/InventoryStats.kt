@@ -21,6 +21,8 @@ data class InventoryStats(
                 distinctMedicines = medicines.map { InventorySorter.groupKey(it) }.toSet().size,
                 batches = medicines.size,
                 units = medicines.sumOf { it.quantity },
+                // Approaching expiry only. Already-expired batches are counted
+                // separately so the "Expiring" tile matches what tapping it shows.
                 expiringSoon = statuses.count {
                     it == DateUtils.ExpiryStatus.CRITICAL || it == DateUtils.ExpiryStatus.SOON
                 },

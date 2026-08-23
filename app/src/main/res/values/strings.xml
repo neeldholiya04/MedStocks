@@ -162,4 +162,9 @@
     <string name="save_changes">Save changes</string>
     <string name="batch_updated">Batch updated</string>
     <string name="error_quantity_not_negative">Quantity cannot be negative</string>
+    <string name="show_all">Show all</string>
+    <string name="filter_all_label">batches</string>
+    <string name="filter_expiring_label">expiring soon</string>
+    <string name="empty_expiring_title">Nothing expiring soon</string>
+    <string name="empty_expiring_body">No batch falls due within the next 90 days.</string>
 </resources>

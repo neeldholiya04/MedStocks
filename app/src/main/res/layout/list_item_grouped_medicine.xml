@@ -1,33 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.MedStocks.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="16dp"
-    android:layout_marginTop="8dp"
-    android:layout_marginBottom="4dp"
-    android:layout_marginStart="12dp"
-    android:layout_marginEnd="12dp"
-    app:cardBackgroundColor="@color/cardBackground"
-    app:cardElevation="4dp"
-    app:strokeWidth="0dp">
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header Section (Always Visible) -->
+        <!-- Always-visible header -->
         <LinearLayout
             android:id="@+id/headerLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="16dp"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:focusable="true">
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_icon_circle_primary">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_pill"
+                    app:tint="@color/primary" />
+            </FrameLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -37,87 +49,91 @@
 
                 <TextView
                     android:id="@+id/medicineNameView"
+                    style="@style/Text.MedStocks.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Medicine Name"
-                    android:textSize="18sp"
-                    android:textColor="@color/textPrimary"
-                    android:textStyle="bold"
-                    android:maxLines="2"
-                    android:ellipsize="end" />
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/medicine_name_company" />
 
                 <TextView
                     android:id="@+id/companyName"
+                    style="@style/Text.MedStocks.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Company Name"
-                    android:textSize="13sp"
-                    android:textColor="@color/mutedText"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
                     android:maxLines="1"
-                    android:ellipsize="end" />
+                    android:text="@string/col_company" />
 
-                <TextView
-                    android:id="@+id/quantityView"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Total Quantity: 0"
-                    android:textSize="15sp"
-                    android:textColor="@color/primary"
-                    android:textStyle="bold"
-                    android:layout_marginTop="8dp"
-                    android:background="@color/backgroundSecondary"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:paddingTop="6dp"
-                    android:paddingBottom="6dp" />
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/quantityView"
+                        style="@style/Text.MedStocks.Pill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_primary"
+                        android:textColor="@color/onPrimaryContainer"
+                        android:text="@string/available_sample" />
+
+                    <TextView
+                        android:id="@+id/batchCountView"
+                        style="@style/Text.MedStocks.Pill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_pill_neutral"
+                        android:textColor="@color/textSecondary"
+                        android:text="@string/stat_batches" />
+
+                    <TextView
+                        android:id="@+id/expiryStatusPill"
+                        style="@style/Text.MedStocks.Pill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_pill_success"
+                        android:textColor="@color/onSuccessContainer"
+                        android:text="@string/expiry_ok" />
+                </LinearLayout>
             </LinearLayout>
 
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:cardBackgroundColor="@color/backgroundSecondary">
-
-                <ImageView
-                    android:id="@+id/expandIcon"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/ic_expand_more"
-                    android:padding="8dp"
-                    app:tint="@color/primary" />
-
-            </com.google.android.material.card.MaterialCardView>
-
+            <ImageView
+                android:id="@+id/expandIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_icon_circle_muted"
+                android:contentDescription="@null"
+                android:padding="6dp"
+                android:src="@drawable/ic_expand_more"
+                app:tint="@color/textSecondary" />
         </LinearLayout>
 
-        <!-- Expanded Section (Shows when clicked) -->
+        <!-- Batch list, revealed on tap -->
         <LinearLayout
             android:id="@+id/expandedLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/backgroundSecondary"
             android:orientation="vertical"
-            android:visibility="gone"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingBottom="16dp"
-            android:background="@color/backgroundSecondary">
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/divider"
-                android:layout_marginBottom="12dp" />
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp"
+            android:visibility="gone">
 
             <TextView
+                style="@style/Text.MedStocks.Overline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Available Batches"
-                android:textSize="14sp"
-                android:textColor="@color/textSecondary"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/available_batches" />
 
             <LinearLayout
                 android:id="@+id/batchContainer"

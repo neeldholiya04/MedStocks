@@ -4,24 +4,23 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp"
-    app:cardBackgroundColor="@color/white"
-    app:strokeWidth="1dp"
-    app:strokeColor="@color/outline">
+    app:cardBackgroundColor="@color/cardBackground"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/outline"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="14dp">
 
-        <!-- Batch Info Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -29,97 +28,124 @@
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/batchExpiryDate"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/expiry_sample"
-                    android:textSize="13sp"
-                    android:textColor="@color/textSecondary"
-                    android:drawablePadding="6dp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@color/mutedText" />
+
+                    <TextView
+                        android:id="@+id/batchExpiryDate"
+                        style="@style/Text.MedStocks.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/textPrimary"
+                        android:textStyle="bold"
+                        android:text="@string/expiry_sample" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/batchExpiryRelative"
+                    style="@style/Text.MedStocks.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/expiry_ok" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/batchQuantity"
+                    style="@style/Text.MedStocks.CardTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/available_sample"
-                    android:textSize="15sp"
-                    android:textColor="@color/textPrimary"
-                    android:textStyle="bold"
-                    android:layout_marginTop="4dp" />
+                    android:text="@string/available_sample" />
+
+                <TextView
+                    android:id="@+id/batchPrice"
+                    style="@style/Text.MedStocks.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/price_sample" />
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/batchDeleteButton"
-                style="@style/Widget.Material3.Button.IconButton"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                app:icon="@drawable/ic_delete"
-                app:iconTint="@color/danger"
-                android:contentDescription="@string/remove"
-                app:iconPadding="0dp"
-                app:iconGravity="textStart" />
+            <TextView
+                android:id="@+id/batchStatusPill"
+                style="@style/Text.MedStocks.Pill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_pill_success"
+                android:textColor="@color/onSuccessContainer"
+                android:text="@string/expiry_ok" />
         </LinearLayout>
 
-        <!-- Action Buttons -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/outline" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="12dp"
-            android:gravity="center">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/batchAddToCartButton"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/Widget.MedStocks.Button.Small"
                 android:layout_width="0dp"
-                android:layout_height="42dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:layout_marginEnd="4dp"
-                app:backgroundTint="@color/info"
                 android:text="@string/add_to_cart"
-                android:textSize="12sp"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                app:cornerRadius="10dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:includeFontPadding="false" />
+                app:backgroundTint="@color/primary" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/batchSellButton"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/Widget.MedStocks.Button.Small"
                 android:layout_width="0dp"
-                android:layout_height="42dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:layout_marginStart="2dp"
-                android:layout_marginEnd="2dp"
-                app:backgroundTint="@color/danger"
                 android:text="@string/sell"
-                android:textSize="12sp"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                app:cornerRadius="10dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:includeFontPadding="false" />
+                app:backgroundTint="@color/accent" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/batchPurchaseButton"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/Widget.MedStocks.Button.Small"
                 android:layout_width="0dp"
-                android:layout_height="42dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:layout_marginStart="4dp"
-                app:backgroundTint="@color/success"
                 android:text="@string/purchase"
-                android:textSize="12sp"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                app:cornerRadius="10dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:includeFontPadding="false" />
+                app:backgroundTint="@color/success" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/batchDeleteButton"
+                style="@style/Widget.MedStocks.Button.Icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/delete"
+                app:icon="@drawable/ic_delete"
+                app:iconTint="@color/danger" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

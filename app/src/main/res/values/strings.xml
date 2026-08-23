@@ -101,4 +101,8 @@
     <string name="price_sample">₹0.00</string>
     <string name="total_sample">₹0.00</string>
     <string name="discount_format">- ₹0.00</string>
+    <string name="sort_short_name">Name</string>
+    <string name="sort_short_expiry">Expiry</string>
+    <string name="sort_short_quantity">Quantity</string>
+    <string name="sorted_by">Sorted by %1$s</string>
 </resources>

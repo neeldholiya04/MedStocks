@@ -1,9 +1,7 @@
 package com.example.medstocks
 
-import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.ClipDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -82,8 +80,6 @@ class MainActivity :
 
     private val medicineStream = GetMedicinesFromDB()
 
-    private var loaderAnimator: ValueAnimator? = null
-    private var loaderFillDrawable: ClipDrawable? = null
     private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -105,7 +101,7 @@ class MainActivity :
             insets
         }
 
-        setUpLoader()
+        loaderContainer = findViewById(R.id.loaderContainer)
         setUpLists()
         setUpSearch()
         setUpControls()
@@ -121,7 +117,6 @@ class MainActivity :
         super.onDestroy()
         CartManager.removeListener(this)
         medicineStream.stop()
-        stopLoaderAnimation()
     }
 
     override fun onResume() {
@@ -130,12 +125,6 @@ class MainActivity :
     }
 
     // ---------------------------------------------------------------- setup
-
-    private fun setUpLoader() {
-        loaderContainer = findViewById(R.id.loaderContainer)
-        loaderFillDrawable = findViewById<ImageView>(R.id.loaderFill).drawable as? ClipDrawable
-        loaderContainer.visibility = View.GONE
-    }
 
     private fun setUpLists() {
         medicineList = findViewById(R.id.medicineList)
@@ -426,30 +415,15 @@ class MainActivity :
     // --------------------------------------------------------------- loader
 
     private fun showLoader() {
-        loaderFillDrawable?.level = 0
         loaderContainer.visibility = View.VISIBLE
-        startLoaderAnimation()
+        // Nothing else should show through while the first load is in flight.
+        medicineList.visibility = View.GONE
+        tableScroller.visibility = View.GONE
+        emptyStateView.visibility = View.GONE
     }
 
     private fun hideLoader() {
-        stopLoaderAnimation()
         loaderContainer.visibility = View.GONE
-    }
-
-    private fun startLoaderAnimation() {
-        val clip = loaderFillDrawable ?: return
-        loaderAnimator?.cancel()
-        loaderAnimator = ValueAnimator.ofInt(0, 10000).apply {
-            duration = 1500L
-            repeatCount = ValueAnimator.INFINITE
-            addUpdateListener { animation -> clip.level = animation.animatedValue as Int }
-            start()
-        }
-    }
-
-    private fun stopLoaderAnimation() {
-        loaderAnimator?.cancel()
-        loaderAnimator = null
     }
 
     companion object {

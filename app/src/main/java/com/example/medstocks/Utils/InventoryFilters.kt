@@ -8,16 +8,16 @@ enum class InventoryFilter { ALL, EXPIRING }
 object InventoryFilters {
 
     /**
-     * An expired batch that has nothing left in it is finished business: it can no
-     * longer be sold and there is nothing to write off, so it is hidden from the
-     * list and left out of every count. Expired batches that still hold stock stay
-     * visible, because someone has to deal with them.
+     * A batch with no units left is not stock, whether or not it has expired, so it
+     * is hidden from both views and left out of every count. Expired batches that
+     * still hold units stay visible, because someone has to deal with those.
+     *
+     * Note this means a medicine whose batches all reach zero disappears from the
+     * inventory; restocking it goes through "Add New Medicine" rather than Purchase.
      */
-    fun isRetired(medicine: Medicine): Boolean =
-        medicine.quantity <= 0L &&
-            DateUtils.statusOf(medicine.expiryDate) == DateUtils.ExpiryStatus.EXPIRED
+    fun isEmptyBatch(medicine: Medicine): Boolean = medicine.quantity <= 0L
 
-    fun stocked(medicines: List<Medicine>): List<Medicine> = medicines.filterNot(::isRetired)
+    fun stocked(medicines: List<Medicine>): List<Medicine> = medicines.filterNot(::isEmptyBatch)
 
     /** Approaching expiry but not past it - what the "Expiring" tile counts. */
     fun isNearExpiry(medicine: Medicine): Boolean =

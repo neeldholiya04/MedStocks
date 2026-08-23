@@ -416,33 +416,33 @@
                 android:text="@string/empty_inventory_body" />
         </LinearLayout>
 
-        <!-- Bottle-fill loader -->
-        <FrameLayout
+        <!-- Loading state -->
+        <LinearLayout
             android:id="@+id/loaderContainer"
-            android:layout_width="80dp"
-            android:layout_height="110dp"
-            android:layout_gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
             android:visibility="gone">
 
-            <ImageView
-                android:id="@+id/loaderFill"
-                android:layout_width="48dp"
-                android:layout_height="64dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:scaleType="centerInside"
-                android:src="@drawable/bottle_fill_clip" />
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/loaderIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                app:indicatorColor="@color/primary"
+                app:indicatorSize="44dp"
+                app:trackColor="@color/primaryContainer"
+                app:trackCornerRadius="4dp"
+                app:trackThickness="4dp" />
 
-            <ImageView
-                android:id="@+id/loaderBottle"
-                android:layout_width="48dp"
-                android:layout_height="64dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:scaleType="centerInside"
-                android:src="@drawable/ic_medicine_bottle"
-                app:tint="@color/primary" />
-        </FrameLayout>
+            <TextView
+                style="@style/Text.MedStocks.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/loading_inventory" />
+        </LinearLayout>
     </FrameLayout>
 
     <!-- =========================== Bottom bar =========================== -->

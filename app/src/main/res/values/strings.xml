@@ -167,4 +167,13 @@
     <string name="filter_expiring_label">expiring soon</string>
     <string name="empty_expiring_title">Nothing expiring soon</string>
     <string name="empty_expiring_body">No batch falls due within the next 90 days.</string>
+    <string name="period_today">Today</string>
+    <string name="period_week">This week</string>
+    <string name="period_month">This month</string>
+    <string name="period_custom">Custom</string>
+    <string name="period_all">All time</string>
+    <string name="pick_date_range">Pick a date range</string>
+    <string name="empty_history_period_title">No sales in this period</string>
+    <string name="empty_history_period_body">Try a wider range, or switch to All time.</string>
+    <string name="loading_inventory">Loading inventory…</string>
 </resources>

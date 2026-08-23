@@ -192,6 +192,9 @@ class MainActivity :
         findViewById<ImageView>(R.id.cartFab).setOnClickListener {
             startActivity(Intent(this, CartActivity::class.java))
         }
+        findViewById<ImageView>(R.id.historyButton).setOnClickListener {
+            startActivity(Intent(this, SalesHistoryActivity::class.java))
+        }
     }
 
     // ----------------------------------------------------------------- data

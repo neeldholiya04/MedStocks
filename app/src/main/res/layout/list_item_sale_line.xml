@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingEnd="10dp">
+
+        <TextView
+            android:id="@+id/saleLineName"
+            style="@style/Text.MedStocks.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/textPrimary"
+            android:textStyle="bold"
+            android:text="@string/col_medicine" />
+
+        <TextView
+            android:id="@+id/saleLineMeta"
+            style="@style/Text.MedStocks.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/expiry_sample" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/saleLineQuantity"
+        style="@style/Text.MedStocks.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:textColor="@color/textSecondary"
+        android:text="@string/col_qty" />
+
+    <TextView
+        android:id="@+id/saleLineTotal"
+        style="@style/Text.MedStocks.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/textPrimary"
+        android:textStyle="bold"
+        android:text="@string/price_sample" />
+
+</LinearLayout>

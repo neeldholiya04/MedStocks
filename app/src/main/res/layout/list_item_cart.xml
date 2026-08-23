@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.MedStocks.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="16dp"
+    android:layout_marginStart="@dimen/screen_gutter"
+    android:layout_marginEnd="@dimen/screen_gutter"
     android:layout_marginTop="6dp"
-    android:layout_marginBottom="6dp"
-    android:layout_marginStart="4dp"
-    android:layout_marginEnd="4dp"
-    app:cardBackgroundColor="@color/cardBackground"
-    app:cardElevation="3dp"
-    app:strokeWidth="0dp">
+    android:layout_marginBottom="6dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,127 +15,129 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Header -->
-        <TextView
-            android:id="@+id/cartItemMedicineName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/medicine_name_company"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:textColor="@color/textPrimary"
-            android:maxLines="2"
-            android:ellipsize="end" />
-
-        <!-- Info Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="8dp"
-            android:background="@color/backgroundSecondary"
-            android:padding="10dp">
+            android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/cartItemExpiryDate"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="@string/expiry_sample"
-                android:textSize="13sp"
-                android:textColor="@color/textSecondary" />
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/cartItemAvailableQuantity"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/available_sample"
-                android:textSize="13sp"
-                android:textColor="@color/textSecondary" />
-
-        </LinearLayout>
-
-        <!-- Price Row -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="12dp"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:id="@+id/cartItemPricePerUnit"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/price_sample"
-                android:textSize="14sp"
-                android:textColor="@color/textSecondary" />
-
-            <TextView
-                android:id="@+id/cartItemLineTotal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/total_sample"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/primary" />
-
-        </LinearLayout>
-
-        <!-- Quantity Controls -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginTop="16dp">
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                app:boxStrokeColor="@color/primary"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/cartItemQuantityInput"
+                <TextView
+                    android:id="@+id/cartItemMedicineName"
+                    style="@style/Text.MedStocks.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="number"
-                    android:textSize="14sp"
-                    android:hint="@string/qty_to_sell" />
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/medicine_name_company" />
 
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/cartItemUpdateButton"
-                android:layout_width="wrap_content"
-                android:layout_height="56dp"
-                android:text="@string/update"
-                android:textSize="14sp"
-                android:layout_marginStart="8dp"
-                app:backgroundTint="@color/primary"
-                android:textColor="@color/white"
-                app:cornerRadius="12dp" />
+                <TextView
+                    android:id="@+id/cartItemExpiryDate"
+                    style="@style/Text.MedStocks.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/expiry_sample" />
+            </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cartItemRemoveButton"
-                style="@style/Widget.Material3.Button.IconButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                app:icon="@drawable/ic_delete"
+                style="@style/Widget.MedStocks.Button.Icon"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:contentDescription="@string/remove"
-                app:iconTint="@color/danger"
-                android:layout_marginStart="4dp"
-                app:iconPadding="0dp"
-                app:iconGravity="textStart" />
+                app:icon="@drawable/ic_delete"
+                app:iconTint="@color/danger" />
         </LinearLayout>
 
-    </LinearLayout>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
 
+            <TextView
+                android:id="@+id/cartItemAvailableQuantity"
+                style="@style/Text.MedStocks.Pill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_neutral"
+                android:textColor="@color/textSecondary"
+                android:text="@string/available_sample" />
+
+            <TextView
+                android:id="@+id/cartItemPricePerUnit"
+                style="@style/Text.MedStocks.Pill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pill_primary"
+                android:textColor="@color/onPrimaryContainer"
+                android:text="@string/price_sample" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cartItemDecreaseButton"
+                style="@style/Widget.MedStocks.Button.Icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/decrease"
+                app:backgroundTint="@color/backgroundSecondary"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_minus"
+                app:iconTint="@color/textPrimary" />
+
+            <EditText
+                android:id="@+id/cartItemQuantityInput"
+                android:layout_width="64dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_search_field"
+                android:gravity="center"
+                android:hint="@string/qty_to_sell"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textColor="@color/textPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cartItemIncreaseButton"
+                style="@style/Widget.MedStocks.Button.Icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/increase"
+                app:backgroundTint="@color/backgroundSecondary"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_add"
+                app:iconTint="@color/textPrimary" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/cartItemLineTotal"
+                style="@style/Text.MedStocks.Money"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/total_sample" />
+        </LinearLayout>
+    </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -2,31 +2,33 @@ package com.example.medstocks
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
-import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.medstocks.Adapters.CartAdapter
+import com.example.medstocks.DialogFragments.CheckoutSheet
 import com.example.medstocks.FirebaseOperations.UpdateMedicineQuantityInDB
 import com.example.medstocks.Utils.CartManager
+import com.example.medstocks.Utils.Money
+import com.example.medstocks.Utils.SaleRecorder
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class CartActivity : AppCompatActivity(), CartManager.CartUpdateListener {
 
     private lateinit var cartRecyclerView: RecyclerView
     private lateinit var cartAdapter: CartAdapter
-    private lateinit var emptyCartView: LinearLayout
+    private lateinit var emptyCartView: View
     private lateinit var cartItemCountView: TextView
     private lateinit var totalQuantityView: TextView
-    private lateinit var totalPriceView: TextView
-    private lateinit var checkoutButton: Button
-    private lateinit var clearCartButton: Button
+    private lateinit var checkoutButton: MaterialButton
+    private lateinit var clearCartButton: MaterialButton
 
-    // New views for price breakdown
     private lateinit var subtotalView: TextView
     private lateinit var discountView: TextView
     private lateinit var finalTotalView: TextView
@@ -35,46 +37,32 @@ class CartActivity : AppCompatActivity(), CartManager.CartUpdateListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_cart)
 
-        // Initialize views
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.cartRoot)) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
         cartRecyclerView = findViewById(R.id.cartRecyclerView)
-        // emptyCartView is a LinearLayout in the layout XML
         emptyCartView = findViewById(R.id.emptyCartView)
         cartItemCountView = findViewById(R.id.cartItemCountView)
         totalQuantityView = findViewById(R.id.totalQuantityView)
-        totalPriceView = findViewById(R.id.totalPriceView)
         checkoutButton = findViewById(R.id.checkoutButton)
         clearCartButton = findViewById(R.id.clearCartButton)
-
-        // Initialize new price breakdown views
         subtotalView = findViewById(R.id.subtotalView)
         discountView = findViewById(R.id.discountView)
         finalTotalView = findViewById(R.id.finalTotalView)
 
-        // Setup RecyclerView
         cartRecyclerView.layoutManager = LinearLayoutManager(this)
         cartAdapter = CartAdapter(this, CartManager.getCartItems())
         cartRecyclerView.adapter = cartAdapter
 
-        // Register as cart listener
         CartManager.addListener(this)
-
-        // Update UI
         updateCartUI()
 
-        // Setup buttons
-        checkoutButton.setOnClickListener {
-            showCheckoutConfirmation()
-        }
-
-        clearCartButton.setOnClickListener {
-            showClearCartConfirmation()
-        }
-
-        // Toolbar back/navigation button
-        val toolbar = findViewById<Toolbar>(R.id.toolbar_cart)
-        toolbar.setNavigationOnClickListener {
-            finish()
-        }
+        checkoutButton.setOnClickListener { showCheckoutSheet() }
+        clearCartButton.setOnClickListener { showClearCartConfirmation() }
+        findViewById<ImageView>(R.id.cartBackButton).setOnClickListener { finish() }
     }
 
     override fun onDestroy() {
@@ -83,89 +71,69 @@ class CartActivity : AppCompatActivity(), CartManager.CartUpdateListener {
     }
 
     override fun onCartUpdated() {
-        runOnUiThread {
-            updateCartUI()
-        }
+        runOnUiThread { updateCartUI() }
     }
 
     private fun updateCartUI() {
         val cartItems = CartManager.getCartItems()
+        val hasItems = cartItems.isNotEmpty()
 
-        if (cartItems.isEmpty()) {
-            emptyCartView.visibility = View.VISIBLE
-            cartRecyclerView.visibility = View.GONE
-            checkoutButton.isEnabled = false
-            clearCartButton.isEnabled = false
-        } else {
-            emptyCartView.visibility = View.GONE
-            cartRecyclerView.visibility = View.VISIBLE
-            checkoutButton.isEnabled = true
-            clearCartButton.isEnabled = true
-        }
+        emptyCartView.visibility = if (hasItems) View.GONE else View.VISIBLE
+        cartRecyclerView.visibility = if (hasItems) View.VISIBLE else View.GONE
+        checkoutButton.isEnabled = hasItems
+        clearCartButton.isEnabled = hasItems
 
-        cartItemCountView.text = "Items in Cart: ${CartManager.getCartItemCount()}"
-        totalQuantityView.text = "Total Quantity: ${CartManager.getTotalCartQuantity()}"
+        val itemCount = CartManager.getCartItemCount()
+        cartItemCountView.text =
+            if (itemCount == 1) "1 medicine" else "$itemCount medicines"
+        totalQuantityView.text = "${CartManager.getTotalCartQuantity()} units"
 
-        // Price breakdown calculations
         val subtotal = CartManager.getTotalPrice()
-        val discount = subtotal * 0.10 // 10% discount
-        val finalTotal = subtotal - discount
-
-        // Update top summary and new breakdown views
-        totalPriceView.text = "Total Price: ₹${String.format("%.2f", subtotal)}"
-        subtotalView.text = "₹${String.format("%.2f", subtotal)}"
-        // display discount as negative number with 2 decimals
-        discountView.text = "- ₹${String.format("%.2f", discount)}"
-        finalTotalView.text = "₹${String.format("%.2f", finalTotal)}"
+        val discount = Money.discountOn(subtotal)
+        subtotalView.text = Money.format(subtotal)
+        discountView.text = Money.formatDeduction(discount)
+        finalTotalView.text = Money.format(subtotal - discount)
 
         cartAdapter.updateCart(cartItems)
     }
 
-    private fun showCheckoutConfirmation() {
-        val cartItems = CartManager.getCartItems()
-        val itemCount = cartItems.size
-        val totalQuantity = CartManager.getTotalCartQuantity()
-        // Calculate subtotal, discount and final total (10% discount)
-        val subtotal = CartManager.getTotalPrice()
-        val discount = subtotal * 0.10
-        val finalTotal = subtotal - discount
-
-        // Show final (discounted) price in confirmation
-        AlertDialog.Builder(this)
-            .setTitle("Confirm Checkout")
-            .setMessage("Complete sale of $itemCount item(s) with total quantity of $totalQuantity for ₹${String.format("%.2f", finalTotal)}? (Subtotal: ₹${String.format("%.2f", subtotal)}, Discount: -₹${String.format("%.2f", discount)})")
-            .setPositiveButton("Confirm") { _, _ ->
-                processCheckout()
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
+    /** Collects the patient name before any stock is deducted. */
+    private fun showCheckoutSheet() {
+        if (CartManager.getCartItems().isEmpty()) return
+        val sheet = CheckoutSheet()
+        sheet.onConfirmed = { patientName, note -> processCheckout(patientName, note) }
+        sheet.show(supportFragmentManager, "CheckoutSheet")
     }
 
-    private fun processCheckout() {
+    private fun processCheckout(patientName: String, note: String) {
         val cartItems = CartManager.getCartItems()
+        if (cartItems.isEmpty()) return
 
-        // Update quantities in database
         for (item in cartItems) {
             val newQuantity = item.availableQuantity - item.quantityToSell
             UpdateMedicineQuantityInDB().updateMedicineQuantityInDB(item.medicineId, newQuantity)
         }
 
-        // Clear cart
+        SaleRecorder.recordCartSale(patientName, note, cartItems)
         CartManager.clearCart()
 
-        Toast.makeText(this, "Sale completed successfully", Toast.LENGTH_LONG).show()
+        Toast.makeText(
+            this,
+            getString(R.string.sold_to, patientName),
+            Toast.LENGTH_LONG
+        ).show()
         finish()
     }
 
     private fun showClearCartConfirmation() {
-        AlertDialog.Builder(this)
-            .setTitle("Clear Cart")
-            .setMessage("Are you sure you want to remove all items from cart?")
-            .setPositiveButton("Clear") { _, _ ->
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.clear_cart)
+            .setMessage("Remove all items from the cart?")
+            .setPositiveButton(R.string.clear_cart) { _, _ ->
                 CartManager.clearCart()
-                Toast.makeText(this, "Cart cleared", Toast.LENGTH_SHORT). show()
+                Toast.makeText(this, "Cart cleared", Toast.LENGTH_SHORT).show()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.cancel, null)
             .show()
     }
 }

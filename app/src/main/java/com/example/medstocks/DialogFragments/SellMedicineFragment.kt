@@ -1,133 +1,121 @@
 package com.example.medstocks.DialogFragments
 
-import android.app.Dialog
 import android.os.Bundle
-import android.view.Gravity
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
-import android.widget.Button
-import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.fragment.app.DialogFragment
-import androidx.appcompat.app.AlertDialog
 import com.example.medstocks.FirebaseOperations.UpdateMedicineQuantityInDB
 import com.example.medstocks.R
-import java.util.Locale
+import com.example.medstocks.Utils.Money
+import com.example.medstocks.Utils.SaleRecorder
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 
-class SellMedicineFragment : DialogFragment() {
+/**
+ * Sells straight from one batch without going through the cart. Like cart
+ * checkout it records the patient, so the sales history covers every sale.
+ */
+class SellMedicineFragment : BottomSheetDialogFragment() {
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
+    ): View {
         val view = inflater.inflate(R.layout.fragment_sell_medicine, container, false)
-        val dialog = getDialog()
-        if (dialog != null) {
-            dialog.getWindow()?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        val args = arguments
+        val medicineId = args?.getString("medicineId").orEmpty()
+        val medicineName = args?.getString("medicineName").orEmpty()
+        val companyName = args?.getString("companyName").orEmpty()
+        val expiryDate = args?.getString("expiryDate").orEmpty()
+        val available = args?.getString("medicineQuantity")?.toLongOrNull() ?: 0L
+        val pricePerUnit = args?.getDouble("medicinePrice") ?: 0.0
+
+        val titleView = view.findViewById<TextView>(R.id.sellMedicineTitle)
+        val availableView = view.findViewById<TextView>(R.id.sellAvailableQuantityView)
+        val priceView = view.findViewById<TextView>(R.id.sellPriceView)
+        val subtotalView = view.findViewById<TextView>(R.id.sellTotalView)
+        val discountView = view.findViewById<TextView>(R.id.sellDiscountView)
+        val payableView = view.findViewById<TextView>(R.id.sellFinalTotalView)
+
+        val nameLayout = view.findViewById<TextInputLayout>(R.id.sellPatientNameLayout)
+        val nameInput = view.findViewById<TextInputEditText>(R.id.sellPatientNameInput)
+        val quantityLayout = view.findViewById<TextInputLayout>(R.id.sellQuantityLayout)
+        val quantityInput = view.findViewById<TextInputEditText>(R.id.medicineQuantityInput)
+
+        titleView.text = if (companyName.isBlank()) medicineName else "$medicineName ($companyName)"
+        availableView.text = "$available units"
+        priceView.text = Money.format(pricePerUnit)
+
+        fun renderBreakdown(quantity: Long) {
+            val subtotal = quantity * pricePerUnit
+            val discount = Money.discountOn(subtotal)
+            subtotalView.text = Money.format(subtotal)
+            discountView.text = Money.formatDeduction(discount)
+            payableView.text = Money.format(subtotal - discount)
         }
+        renderBreakdown(0)
 
-        val bundle = arguments
-        val medicineId = bundle?.getString("medicineId")
-        val medicineQuantity = bundle?.getString("medicineQuantity")
-        val medicinePrice = bundle?.getDouble("medicinePrice") ?: 0.0
-
-        val medicineQuantityInput = view.findViewById<EditText>(R.id.medicineQuantityInput)
-        val sellAvailableQuantityView = view.findViewById<TextView>(R.id.sellAvailableQuantityView)
-        val sellPriceView = view.findViewById<TextView>(R.id.sellPriceView)
-        val sellTotalView = view.findViewById<TextView>(R.id.sellTotalView)
-        val sellDiscountView = view.findViewById<TextView>(R.id.sellDiscountView)
-        val sellFinalTotalView = view.findViewById<TextView>(R.id.sellFinalTotalView)
-
-        sellAvailableQuantityView.text = "Available: ${medicineQuantity ?: "0"}"
-        sellPriceView.text = "Price: ₹${String.format(Locale.getDefault(), "%.2f", medicinePrice)}"
-
-        fun updateBreakdown(qty: Long) {
-            val subtotal = qty * medicinePrice
-            val discount = subtotal * 0.10
-            val finalTotal = subtotal - discount
-            sellTotalView.text = "Subtotal: ₹${String.format(Locale.getDefault(), "%.2f", subtotal)}"
-            sellDiscountView.text = "Discount (10%): - ₹${String.format(Locale.getDefault(), "%.2f", discount)}"
-            sellFinalTotalView.text = "Final Total: ₹${String.format(Locale.getDefault(), "%.2f", finalTotal)}"
-        }
-
-        // initialize breakdown with 0
-        updateBreakdown(0)
-
-        // update total when user enters quantity
-        medicineQuantityInput.addTextChangedListener(object : android.text.TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val qtyText = s?.toString()?.trim()
-                val qty = try { qtyText?.toLong() ?: 0L } catch (_: NumberFormatException) { 0L }
-                updateBreakdown(qty)
+        quantityInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) {
+                quantityLayout.error = null
+                renderBreakdown(s?.toString()?.trim()?.toLongOrNull() ?: 0L)
             }
-            override fun afterTextChanged(s: android.text.Editable?) {}
         })
 
-        val sellMedicineButton = view.findViewById<Button>(R.id.sellMedicineButton)
-        sellMedicineButton.setOnClickListener{
-            val enteredText = medicineQuantityInput.text.toString().trim()
-            if (enteredText.isEmpty()){
-                Toast.makeText(requireContext(), "Please fill in all fields", Toast.LENGTH_SHORT).show()
+        nameInput.setOnFocusChangeListener { _, hasFocus -> if (hasFocus) nameLayout.error = null }
+
+        view.findViewById<MaterialButton>(R.id.sellMedicineButton).setOnClickListener {
+            val patientName = nameInput.text?.toString()?.trim().orEmpty()
+            val quantity = quantityInput.text?.toString()?.trim()?.toLongOrNull() ?: 0L
+
+            if (patientName.isEmpty()) {
+                nameLayout.error = getString(R.string.patient_name_required)
+                nameInput.requestFocus()
+                return@setOnClickListener
+            }
+            if (quantity <= 0L) {
+                quantityLayout.error = "Enter a quantity of at least 1"
+                return@setOnClickListener
+            }
+            if (quantity > available) {
+                quantityLayout.error = "Only $available in stock"
                 return@setOnClickListener
             }
 
-            val medicineQuantityNew = try { enteredText.toLong() } catch (_: NumberFormatException) { -1L }
-            val available = try { medicineQuantity?.toLong() ?: 0L } catch (_: NumberFormatException) { 0L }
+            UpdateMedicineQuantityInDB()
+                .updateMedicineQuantityInDB(medicineId, available - quantity)
 
-            if (medicineQuantityNew <= 0){
-                Toast.makeText(requireContext(), "Please enter a valid quantity to sell", Toast.LENGTH_SHORT).show()
-            } else if (medicineQuantityNew > available){
-                Toast.makeText(requireContext(), "Not enough medicine in stock", Toast.LENGTH_SHORT).show()
-            }
-            else{
-                // compute amounts again for confirmation
-                val subtotal = medicineQuantityNew * medicinePrice
-                val discount = subtotal * 0.10
-                val finalTotal = subtotal - discount
+            SaleRecorder.recordQuickSale(
+                patientName = patientName,
+                note = "",
+                medicineId = medicineId,
+                medicineName = medicineName,
+                companyName = companyName,
+                expiryDate = expiryDate,
+                quantity = quantity,
+                pricePerUnit = pricePerUnit
+            )
 
-                // Show confirmation dialog with discounted final total
-                AlertDialog.Builder(requireContext())
-                    .setTitle("Confirm Sale")
-                    .setMessage("Sell $medicineQuantityNew unit(s) for ₹${String.format(Locale.getDefault(), "%.2f", finalTotal)}? (Subtotal: ₹${String.format(Locale.getDefault(), "%.2f", subtotal)}, Discount: -₹${String.format(Locale.getDefault(), "%.2f", discount)})")
-                    .setPositiveButton("Confirm") { _, _ ->
-                        val newQuantity = available - medicineQuantityNew
-                        UpdateMedicineQuantityInDB().updateMedicineQuantityInDB(medicineId.toString(), newQuantity)
-                        Toast.makeText(requireContext(), "Medicine sold. Received: ₹${String.format(Locale.getDefault(), "%.2f", finalTotal)}", Toast.LENGTH_SHORT).show()
-                        dismiss()
-                    }
-                    .setNegativeButton("Cancel", null)
-                    .show()
-            }
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.sold_to, patientName),
+                Toast.LENGTH_LONG
+            ).show()
+            dismiss()
         }
 
+        view.findViewById<MaterialButton>(R.id.cancelSellButton).setOnClickListener { dismiss() }
 
         return view
-    }
-
-    override fun onStart() {
-        super.onStart()
-
-        val dialog: Dialog? = getDialog()
-
-        if (dialog != null){
-            val window = dialog.getWindow()
-            if (window != null){
-                window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-                window.setGravity(Gravity.CENTER)
-
-                val params = window.getAttributes()
-                params.width = WindowManager.LayoutParams.MATCH_PARENT
-                params.height = WindowManager.LayoutParams.WRAP_CONTENT
-                params.horizontalMargin = 0f
-                params.verticalMargin = 0f
-
-                window.setWindowAnimations(R.style.DialogAnimation)
-            }
-        }
     }
 }

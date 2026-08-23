@@ -112,4 +112,18 @@
     <string name="stat_value">Stock value</string>
     <string name="stat_expired">Expired</string>
     <string name="units_suffix">%1$d units</string>
+    <string name="checkout_subtitle">Record who these medicines are for.</string>
+    <string name="source_cart">Cart</string>
+    <string name="source_quick_sell">Quick sell</string>
+    <string name="dispensed_items">Dispensed items</string>
+    <string name="unnamed_patient">Unnamed patient</string>
+    <string name="note_prefix">Note: %1$s</string>
+    <string name="empty_history_search_title">No matching patient</string>
+    <string name="empty_history_search_body">No sale has been recorded under that name yet.</string>
+    <string name="sold_to">Sold to %1$s</string>
+    <string name="quick_sell_title">Quick sell</string>
+    <string name="quick_sell_subtitle">Sell straight from this batch.</string>
+    <string name="qty_hint">Quantity to sell</string>
+    <string name="decrease">Decrease quantity</string>
+    <string name="increase">Increase quantity</string>
 </resources>

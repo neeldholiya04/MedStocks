@@ -1,22 +1,92 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme using Material3 NoActionBar -->
-    <style name="Base.Theme.MedStocks" parent="Theme.Material3.Light.NoActionBar">
-        <!-- App colors -->
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryVariant">@color/primaryDark</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="android:statusBarColor">@color/primary</item>
 
-        <item name="android:windowBackground">@color/surface</item>
+    <style name="Base.Theme.MedStocks" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/onPrimaryContainer</item>
+
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/accentContainer</item>
+        <item name="colorOnSecondaryContainer">@color/accentDark</item>
+
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorErrorContainer">@color/dangerContainer</item>
+        <item name="colorOnErrorContainer">@color/onDangerContainer</item>
+
+        <item name="colorSurface">@color/surfaceElevated</item>
+        <item name="colorOnSurface">@color/textPrimary</item>
+        <item name="colorSurfaceVariant">@color/backgroundSecondary</item>
+        <item name="colorOnSurfaceVariant">@color/textSecondary</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="android:colorBackground">@color/surface</item>
+
+        <item name="android:statusBarColor">@color/primaryDark</item>
         <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/surface</item>
+
+        <item name="materialAlertDialogTheme">@style/Theme.MedStocks.AlertDialog</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.MedStocks.BottomSheet</item>
     </style>
 
+    <style name="Theme.MedStocks" parent="Base.Theme.MedStocks" />
 
+    <!-- Dialog fragments slide up from the bottom -->
     <style name="DialogAnimation">
         <item name="android:windowEnterAnimation">@anim/slide_up</item>
         <item name="android:windowExitAnimation">@anim/slide_down</item>
     </style>
 
-    <style name="Theme.MedStocks" parent="Base.Theme.MedStocks" />
+    <style name="Theme.MedStocks.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MedStocks.AlertDialog.Body</item>
+        <item name="buttonBarPositiveButtonStyle">@style/MedStocks.AlertDialog.PositiveButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/MedStocks.AlertDialog.NegativeButton</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MedStocks.AlertDialog.Title</item>
+    </style>
+
+    <style name="MedStocks.AlertDialog.Body" parent="MaterialAlertDialog.Material3">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MedStocks.Dialog</item>
+        <item name="backgroundTint">@color/surfaceElevated</item>
+    </style>
+
+    <style name="MedStocks.AlertDialog.Title" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textColor">@color/textPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="MedStocks.AlertDialog.PositiveButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MedStocks.AlertDialog.NegativeButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/textSecondary</item>
+    </style>
+
+    <style name="ShapeAppearance.MedStocks.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="Theme.MedStocks.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/MedStocks.BottomSheet.Modal</item>
+    </style>
+
+    <style name="MedStocks.BottomSheet.Modal" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MedStocks.BottomSheet</item>
+        <item name="backgroundTint">@color/surfaceElevated</item>
+    </style>
+
+    <style name="ShapeAppearance.MedStocks.BottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
 
 </resources>

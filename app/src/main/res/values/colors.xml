@@ -1,30 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Neutrals -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="lightBlue">#ADD8E6</color>
+    <color name="transparent">#00000000</color>
 
-    <!-- Modern Primary brand colors -->
-    <color name="primary">#6366F1</color>
-    <color name="primaryDark">#4F46E5</color>
-    <color name="primaryLight">#818CF8</color>
+    <!-- Brand: deep pharmacy teal -->
+    <color name="primary">#0F766E</color>
+    <color name="primaryDark">#0B5750</color>
+    <color name="primaryLight">#14B8A6</color>
+    <color name="primaryContainer">#CCFBF1</color>
+    <color name="onPrimaryContainer">#0B4A44</color>
+
+    <!-- Secondary: warm amber -->
     <color name="accent">#F59E0B</color>
+    <color name="accentDark">#B45309</color>
+    <color name="accentContainer">#FEF3C7</color>
 
     <!-- Status colors -->
-    <color name="danger">#EF4444</color>
-    <color name="success">#10B981</color>
-    <color name="warning">#F59E0B</color>
-    <color name="info">#3B82F6</color>
+    <color name="danger">#DC2626</color>
+    <color name="dangerContainer">#FEE2E2</color>
+    <color name="onDangerContainer">#991B1B</color>
 
-    <!-- Surfaces / backgrounds -->
-    <color name="surface">#F8FAFC</color>
+    <color name="success">#16A34A</color>
+    <color name="successContainer">#DCFCE7</color>
+    <color name="onSuccessContainer">#166534</color>
+
+    <color name="warning">#D97706</color>
+    <color name="warningContainer">#FEF3C7</color>
+    <color name="onWarningContainer">#92400E</color>
+
+    <color name="info">#2563EB</color>
+    <color name="infoContainer">#DBEAFE</color>
+    <color name="onInfoContainer">#1E40AF</color>
+
+    <!-- Surfaces -->
+    <color name="surface">#F1F5F9</color>
+    <color name="surfaceElevated">#FFFFFF</color>
     <color name="cardBackground">#FFFFFF</color>
-    <color name="mutedText">#64748B</color>
-    <color name="outline">#E2E8F0</color>
+    <color name="backgroundSecondary">#F8FAFC</color>
+    <color name="tableHeader">#0F766E</color>
+    <color name="tableRowAlt">#F8FAFC</color>
+    <color name="scrim">#66000000</color>
 
-    <!-- Additional UI colors -->
+    <!-- Text -->
     <color name="textPrimary">#0F172A</color>
     <color name="textSecondary">#475569</color>
-    <color name="divider">#CBD5E1</color>
-    <color name="backgroundSecondary">#F1F5F9</color>
+    <color name="mutedText">#94A3B8</color>
+    <color name="textOnPrimary">#FFFFFF</color>
+
+    <!-- Lines -->
+    <color name="outline">#E2E8F0</color>
+    <color name="divider">#E5E7EB</color>
+
+    <!-- Legacy alias kept so older drawables keep resolving -->
+    <color name="lightBlue">#CCFBF1</color>
 </resources>

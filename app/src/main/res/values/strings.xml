@@ -1,33 +1,104 @@
 <resources>
     <string name="app_name">MedStocks</string>
 
-    <!-- Cart feature strings -->
+    <!-- Generic -->
     <string name="back">Back</string>
-    <string name="cart_title">Cart</string>
-    <string name="empty_cart">Your cart is empty</string>
-    <string name="cart_items_count">Items in Cart: %1$d</string>
-    <string name="total_quantity">Total Quantity: %1$d</string>
-    <string name="clear_cart">Clear Cart</string>
-    <string name="checkout">Checkout</string>
-
-    <string name="medicine_name_company">%1$s (%2$s)</string>
-    <string name="expiry_sample">Expiry: %1$s</string>
-    <string name="available_sample">Available: %1$d</string>
-    <string name="qty_to_sell">Qty to sell</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="close">Close</string>
     <string name="update">Update</string>
     <string name="remove">Remove</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="retry">Retry</string>
 
-    <!-- Batch item buttons -->
+    <!-- Inventory screen -->
+    <string name="inventory_title">Inventory</string>
+    <string name="inventory_subtitle">Stock at a glance</string>
+    <string name="search_hint">Search medicine or company</string>
+    <string name="sort">Sort</string>
+    <string name="view_mode">Switch view</string>
+    <string name="sales_history">Sales history</string>
+    <string name="add_new_medicine">Add New Medicine</string>
+    <string name="available_batches">Available batches</string>
+    <string name="empty_inventory_title">No medicines yet</string>
+    <string name="empty_inventory_body">Tap “Add New Medicine” to start building your stock.</string>
+    <string name="empty_search_title">No matches</string>
+    <string name="empty_search_body">Try a different medicine or company name.</string>
+
+    <!-- Stats -->
+    <string name="stat_medicines">Medicines</string>
+    <string name="stat_batches">Batches</string>
+    <string name="stat_units">Units</string>
+    <string name="stat_expiring">Expiring</string>
+
+    <!-- Sort options -->
+    <string name="sort_name_asc">Name (A → Z)</string>
+    <string name="sort_name_desc">Name (Z → A)</string>
+    <string name="sort_expiry_asc">Expiry (soonest first)</string>
+    <string name="sort_expiry_desc">Expiry (latest first)</string>
+    <string name="sort_quantity_desc">Quantity (high → low)</string>
+    <string name="sort_quantity_asc">Quantity (low → high)</string>
+    <string name="sort_sheet_title">Sort medicines by</string>
+
+    <!-- Table -->
+    <string name="col_medicine">Medicine</string>
+    <string name="col_company">Company</string>
+    <string name="col_expiry">Expiry</string>
+    <string name="col_qty">Qty</string>
+    <string name="col_price">Price</string>
+    <string name="col_value">Value</string>
+    <string name="col_actions">Actions</string>
+    <string name="table_row_hint">Tap a row for actions</string>
+
+    <!-- Batch actions -->
     <string name="add_to_cart">Cart</string>
     <string name="sell">Sell</string>
     <string name="purchase">Purchase</string>
 
-    <!-- Generic actions -->
-    <string name="search_hint">Search medicine</string>
-    <string name="price_sample">Price: ₹0.00</string>
-    <string name="total_sample">Total: ₹0.00</string>
+    <!-- Cart -->
+    <string name="cart_title">Cart</string>
+    <string name="empty_cart">Your cart is empty</string>
+    <string name="empty_cart_body">Add medicines from the inventory to start a sale.</string>
+    <string name="clear_cart">Clear</string>
+    <string name="checkout">Checkout</string>
+    <string name="order_summary">Order summary</string>
+    <string name="qty_to_sell">Qty</string>
     <string name="subtotal_label">Subtotal</string>
     <string name="discount_label">Discount (10%)</string>
-    <string name="total_label">Total</string>
+    <string name="total_label">Total payable</string>
+    <string name="items_label">Items</string>
+    <string name="units_label">Units</string>
+
+    <!-- Checkout / patient -->
+    <string name="checkout_title">Complete sale</string>
+    <string name="patient_name">Patient name</string>
+    <string name="patient_name_hint">e.g. Riya Sharma</string>
+    <string name="patient_note">Note (optional)</string>
+    <string name="patient_name_required">Patient name is required</string>
+    <string name="confirm_and_sell">Confirm sale</string>
+
+    <!-- History -->
+    <string name="history_title">Sales History</string>
+    <string name="history_subtitle">Every sale, by patient</string>
+    <string name="history_search_hint">Search by patient name</string>
+    <string name="empty_history_title">No sales recorded yet</string>
+    <string name="empty_history_body">Completed checkouts will appear here with the patient’s name.</string>
+    <string name="history_revenue">Total revenue</string>
+    <string name="history_sales">Sales</string>
+    <string name="history_patients">Patients</string>
+
+    <!-- Expiry states -->
+    <string name="expiry_expired">Expired</string>
+    <string name="expiry_soon">Expiring soon</string>
+    <string name="expiry_ok">In date</string>
+    <string name="expiry_unknown">No date</string>
+
+    <!-- Placeholder samples used by layout previews -->
+    <string name="medicine_name_company">Medicine (Company)</string>
+    <string name="expiry_sample">Expiry: —</string>
+    <string name="available_sample">Available: 0</string>
+    <string name="price_sample">₹0.00</string>
+    <string name="total_sample">₹0.00</string>
     <string name="discount_format">- ₹0.00</string>
 </resources>

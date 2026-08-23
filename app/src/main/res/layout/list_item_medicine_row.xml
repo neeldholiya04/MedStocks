@@ -41,14 +41,6 @@
     </LinearLayout>
 
     <TextView
-        android:id="@+id/rowCompany"
-        style="@style/Text.MedStocks.TableCell"
-        android:layout_width="@dimen/col_company_width"
-        android:layout_height="wrap_content"
-        android:paddingEnd="8dp"
-        android:text="@string/col_company" />
-
-    <TextView
         android:id="@+id/rowExpiry"
         style="@style/Text.MedStocks.TableCell"
         android:layout_width="@dimen/col_expiry_width"

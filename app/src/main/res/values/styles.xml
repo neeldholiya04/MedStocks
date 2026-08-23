@@ -8,33 +8,33 @@
     </style>
 
     <style name="Text.MedStocks.ScreenTitle">
-        <item name="android:textSize">22sp</item>
+        <item name="android:textSize">25sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">-0.01</item>
     </style>
 
     <style name="Text.MedStocks.SectionTitle">
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">19sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Text.MedStocks.CardTitle">
-        <item name="android:textSize">17sp</item>
+        <item name="android:textSize">19sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Text.MedStocks.Body">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:textColor">@color/textSecondary</item>
     </style>
 
     <style name="Text.MedStocks.Caption">
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/mutedText</item>
     </style>
 
     <style name="Text.MedStocks.Overline">
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:letterSpacing">0.08</item>
@@ -42,7 +42,7 @@
     </style>
 
     <style name="Text.MedStocks.Money">
-        <item name="android:textSize">17sp</item>
+        <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/primary</item>
     </style>
@@ -66,10 +66,10 @@
     <!-- ============ Buttons ============ -->
     <style name="Widget.MedStocks.Button" parent="Widget.Material3.Button">
         <item name="android:textAllCaps">false</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">17sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0</item>
-        <item name="android:minHeight">52dp</item>
+        <item name="android:minHeight">54dp</item>
         <item name="cornerRadius">16dp</item>
         <item name="backgroundTint">@color/primary</item>
         <item name="android:textColor">@color/white</item>
@@ -79,10 +79,10 @@
 
     <style name="Widget.MedStocks.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:textAllCaps">false</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">17sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0</item>
-        <item name="android:minHeight">52dp</item>
+        <item name="android:minHeight">54dp</item>
         <item name="cornerRadius">16dp</item>
         <item name="strokeColor">@color/outline</item>
         <item name="android:textColor">@color/textSecondary</item>
@@ -100,7 +100,11 @@
     <style name="Widget.MedStocks.Button.Small" parent="Widget.MedStocks.Button">
         <item name="android:minHeight">40dp</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">11sp</item>
+        <item name="autoSizeMaxTextSize">14sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
         <item name="cornerRadius">12dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
@@ -135,7 +139,7 @@
 
     <!-- ============ Pills / badges ============ -->
     <style name="Text.MedStocks.Pill" parent="Text.MedStocks">
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:paddingStart">10dp</item>
         <item name="android:paddingEnd">10dp</item>
@@ -146,7 +150,7 @@
 
     <!-- ============ Table ============ -->
     <style name="Text.MedStocks.TableHeader" parent="Text.MedStocks">
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:letterSpacing">0.06</item>
@@ -156,7 +160,7 @@
     </style>
 
     <style name="Text.MedStocks.TableCell" parent="Text.MedStocks">
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:textColor">@color/textSecondary</item>
         <item name="android:maxLines">2</item>
         <item name="android:ellipsize">end</item>
@@ -165,7 +169,7 @@
 
     <!-- ============ Filter chips ============ -->
     <style name="Widget.MedStocks.FilterChip" parent="Widget.Material3.Chip.Filter">
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:checkable">true</item>
         <item name="chipBackgroundColor">@color/chip_filter_background</item>
         <item name="android:textColor">@color/chip_filter_text</item>

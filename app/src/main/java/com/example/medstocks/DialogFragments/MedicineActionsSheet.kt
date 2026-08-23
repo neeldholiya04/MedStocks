@@ -30,8 +30,6 @@ class MedicineActionsSheet : BottomSheetDialogFragment() {
         val medicine = medicineFromArguments()
 
         view.findViewById<TextView>(R.id.actionsMedicineName).text = medicine.name
-        view.findViewById<TextView>(R.id.actionsMedicineCompany).text =
-            medicine.companyName.ifBlank { "Unbranded" }
         view.findViewById<TextView>(R.id.actionsExpiry).text =
             DateUtils.normalizeForDisplay(medicine.expiryDate)
         view.findViewById<TextView>(R.id.actionsQuantity).text = medicine.quantity.toString()

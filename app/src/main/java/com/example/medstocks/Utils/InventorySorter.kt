@@ -11,8 +11,7 @@ import java.util.Locale
 object InventorySorter {
 
     /** Case/whitespace-insensitive key deciding which batches belong to the same card. */
-    fun groupKey(medicine: Medicine): String =
-        normalize(medicine.name) + "|" + normalize(medicine.companyName)
+    fun groupKey(medicine: Medicine): String = normalize(medicine.name)
 
     fun normalize(value: String?): String =
         value?.trim()?.lowercase(Locale.getDefault())?.replace(Regex("\\s+"), " ").orEmpty()
@@ -21,8 +20,7 @@ object InventorySorter {
         val needle = query?.trim()?.lowercase(Locale.getDefault()).orEmpty()
         if (needle.isEmpty()) return medicines
         return medicines.filter { medicine ->
-            medicine.name.lowercase(Locale.getDefault()).contains(needle) ||
-                medicine.companyName.lowercase(Locale.getDefault()).contains(needle)
+            medicine.name.lowercase(Locale.getDefault()).contains(needle)
         }
     }
 
@@ -46,8 +44,8 @@ object InventorySorter {
     }
 
     /**
-     * Groups batches by medicine + company, orders the batches inside each group along
-     * the same dimension as [sort], then orders the groups themselves.
+     * Groups batches by medicine, orders the batches inside each group along the
+     * same dimension as [sort], then orders the groups themselves.
      */
     fun group(medicines: List<Medicine>, sort: SortOption): ArrayList<GroupedMedicine> {
         val groups = medicines

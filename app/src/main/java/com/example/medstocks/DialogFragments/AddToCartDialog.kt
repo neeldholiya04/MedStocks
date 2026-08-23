@@ -30,13 +30,11 @@ class AddToCartDialog : BottomSheetDialogFragment() {
         val args = arguments
         val medicineId = args?.getString("medicineId").orEmpty()
         val medicineName = args?.getString("medicineName").orEmpty()
-        val companyName = args?.getString("companyName").orEmpty()
         val expiryDate = args?.getString("expiryDate").orEmpty()
         val availableQuantity = args?.getLong("availableQuantity") ?: 0L
         val pricePerUnit = args?.getDouble("pricePerUnit") ?: 0.0
 
-        view.findViewById<TextView>(R.id.cartMedicineNameView).text =
-            if (companyName.isBlank()) medicineName else "$medicineName ($companyName)"
+        view.findViewById<TextView>(R.id.cartMedicineNameView).text = medicineName
         view.findViewById<TextView>(R.id.cartExpiryDateView).text =
             "Expiry ${DateUtils.normalizeForDisplay(expiryDate)}"
         view.findViewById<TextView>(R.id.cartAvailableQuantityView).text =
@@ -75,7 +73,7 @@ class AddToCartDialog : BottomSheetDialogFragment() {
                 CartItem(
                     medicineId = medicineId,
                     medicineName = medicineName,
-                    companyName = companyName,
+                    companyName = "",
                     expiryDate = expiryDate,
                     availableQuantity = availableQuantity,
                     quantityToSell = quantity,

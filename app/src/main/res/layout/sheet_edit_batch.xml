@@ -53,24 +53,6 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/editCompanyLayout"
-            style="@style/Widget.MedStocks.TextInputLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="@string/field_company"
-            app:startIconDrawable="@drawable/ic_inventory">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/editCompanyInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:imeOptions="actionNext"
-                android:inputType="textCapWords"
-                android:maxLines="1" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/editExpiryLayout"
             style="@style/Widget.MedStocks.TextInputLayout"
             android:layout_width="match_parent"

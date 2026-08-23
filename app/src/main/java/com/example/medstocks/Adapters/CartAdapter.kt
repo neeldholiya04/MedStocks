@@ -50,11 +50,7 @@ class CartAdapter(
     override fun onBindViewHolder(holder: CartViewHolder, position: Int) {
         val cartItem = cartItems[position]
 
-        holder.medicineNameView.text = if (cartItem.companyName.isBlank()) {
-            cartItem.medicineName
-        } else {
-            "${cartItem.medicineName} (${cartItem.companyName})"
-        }
+        holder.medicineNameView.text = cartItem.medicineName
         holder.expiryDateView.text = "Expiry ${DateUtils.normalizeForDisplay(cartItem.expiryDate)}"
         holder.availableQuantityView.text = "${cartItem.availableQuantity} in stock"
         holder.pricePerUnitView.text = "${Money.format(cartItem.pricePerUnit)} / unit"

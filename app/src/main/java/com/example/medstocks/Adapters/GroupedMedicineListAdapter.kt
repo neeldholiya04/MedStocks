@@ -18,8 +18,8 @@ import com.example.medstocks.Utils.Money
 import com.google.android.material.button.MaterialButton
 
 /**
- * Card view of the inventory: one expandable card per medicine + company, listing
- * its batches. Expansion survives re-sorting and searching because it is keyed by
+ * Card view of the inventory: one expandable card per medicine, listing its
+ * batches. Expansion survives re-sorting and searching because it is keyed by
  * medicine rather than by adapter position.
  */
 class GroupedMedicineListAdapter(
@@ -32,7 +32,6 @@ class GroupedMedicineListAdapter(
 
     class GroupedMedicineViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val medicineNameView: TextView = itemView.findViewById(R.id.medicineNameView)
-        val companyNameView: TextView = itemView.findViewById(R.id.companyName)
         val totalQuantityView: TextView = itemView.findViewById(R.id.quantityView)
         val batchCountView: TextView = itemView.findViewById(R.id.batchCountView)
         val expiryStatusPill: TextView = itemView.findViewById(R.id.expiryStatusPill)
@@ -64,7 +63,6 @@ class GroupedMedicineListAdapter(
         val isExpanded = expandedKeys.contains(key)
 
         holder.medicineNameView.text = group.name
-        holder.companyNameView.text = group.companyName.ifBlank { "Unbranded" }
         holder.totalQuantityView.text = "${group.totalQuantity} units"
         holder.batchCountView.text = if (group.batchCount == 1) "1 batch" else "${group.batchCount} batches"
 
@@ -126,6 +124,5 @@ class GroupedMedicineListAdapter(
         }
     }
 
-    private fun keyOf(group: GroupedMedicine): String =
-        InventorySorter.normalize(group.name) + "|" + InventorySorter.normalize(group.companyName)
+    private fun keyOf(group: GroupedMedicine): String = InventorySorter.normalize(group.name)
 }

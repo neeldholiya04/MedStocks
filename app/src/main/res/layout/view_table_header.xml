@@ -19,12 +19,6 @@
 
     <TextView
         style="@style/Text.MedStocks.TableHeader"
-        android:layout_width="@dimen/col_company_width"
-        android:layout_height="wrap_content"
-        android:text="@string/col_company" />
-
-    <TextView
-        style="@style/Text.MedStocks.TableHeader"
         android:layout_width="@dimen/col_expiry_width"
         android:layout_height="wrap_content"
         android:text="@string/col_expiry" />

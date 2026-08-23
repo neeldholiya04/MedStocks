@@ -201,7 +201,7 @@
                 android:singleLine="true"
                 android:textColor="@color/textPrimary"
                 android:textColorHint="@color/mutedText"
-                android:textSize="14sp" />
+                android:textSize="16sp" />
 
             <ImageView
                 android:id="@+id/historySearchClear"

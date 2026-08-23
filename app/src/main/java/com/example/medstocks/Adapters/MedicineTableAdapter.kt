@@ -28,7 +28,6 @@ class MedicineTableAdapter(
     class RowViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val statusStripe: View = itemView.findViewById(R.id.rowStatusStripe)
         val name: TextView = itemView.findViewById(R.id.rowMedicineName)
-        val company: TextView = itemView.findViewById(R.id.rowCompany)
         val expiry: TextView = itemView.findViewById(R.id.rowExpiry)
         val quantity: TextView = itemView.findViewById(R.id.rowQuantity)
         val price: TextView = itemView.findViewById(R.id.rowPrice)
@@ -54,7 +53,6 @@ class MedicineTableAdapter(
         val status = DateUtils.statusOf(medicine.expiryDate)
 
         holder.name.text = medicine.name
-        holder.company.text = medicine.companyName.ifBlank { "—" }
         holder.expiry.text = DateUtils.normalizeForDisplay(medicine.expiryDate)
         holder.expiry.setTextColor(
             ContextCompat.getColor(context, ExpiryStyler.textColorFor(status))

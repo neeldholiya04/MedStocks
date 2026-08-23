@@ -2,8 +2,7 @@
 <resources>
     <!-- Table column widths. The header row and the data rows both read these,
          so the two can never drift out of alignment. -->
-    <dimen name="col_medicine_width">156dp</dimen>
-    <dimen name="col_company_width">120dp</dimen>
+    <dimen name="col_medicine_width">184dp</dimen>
     <dimen name="col_expiry_width">112dp</dimen>
     <dimen name="col_qty_width">64dp</dimen>
     <dimen name="col_price_width">92dp</dimen>

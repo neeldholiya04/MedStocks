@@ -15,7 +15,7 @@
     <!-- Inventory screen -->
     <string name="inventory_title">Inventory</string>
     <string name="inventory_subtitle">Stock at a glance</string>
-    <string name="search_hint">Search medicine or company</string>
+    <string name="search_hint">Search medicine</string>
     <string name="sort">Sort</string>
     <string name="view_mode">Switch view</string>
     <string name="sales_history">Sales history</string>
@@ -24,7 +24,7 @@
     <string name="empty_inventory_title">No medicines yet</string>
     <string name="empty_inventory_body">Tap “Add New Medicine” to start building your stock.</string>
     <string name="empty_search_title">No matches</string>
-    <string name="empty_search_body">Try a different medicine or company name.</string>
+    <string name="empty_search_body">Try a different medicine name.</string>
 
     <!-- Stats -->
     <string name="stat_medicines">Medicines</string>
@@ -43,7 +43,6 @@
 
     <!-- Table -->
     <string name="col_medicine">Medicine</string>
-    <string name="col_company">Company</string>
     <string name="col_expiry">Expiry</string>
     <string name="col_qty">Qty</string>
     <string name="col_price">Price</string>
@@ -95,7 +94,7 @@
     <string name="expiry_unknown">No date</string>
 
     <!-- Placeholder samples used by layout previews -->
-    <string name="medicine_name_company">Medicine (Company)</string>
+    <string name="medicine_name_sample">Medicine name</string>
     <string name="expiry_sample">Expiry: —</string>
     <string name="available_sample">Available: 0</string>
     <string name="price_sample">₹0.00</string>
@@ -129,7 +128,6 @@
     <!-- Add / purchase medicine -->
     <string name="add_medicine_subtitle">Create the first batch of a new medicine.</string>
     <string name="field_medicine_name">Medicine name</string>
-    <string name="field_company">Company</string>
     <string name="field_expiry">Expiry date</string>
     <string name="field_quantity">Quantity</string>
     <string name="field_price">Price per unit</string>
@@ -158,7 +156,7 @@
     <string name="error_medicine_missing">Medicine details are unavailable. Try again.</string>
     <string name="edit_batch_title">Edit batch</string>
     <string name="edit_batch_subtitle">Correct the details of this batch.</string>
-    <string name="edit_batch_hint">Changing the name or company moves this batch under a different medicine.</string>
+    <string name="edit_batch_hint">Renaming moves this batch under a different medicine.</string>
     <string name="save_changes">Save changes</string>
     <string name="batch_updated">Batch updated</string>
     <string name="error_quantity_not_negative">Quantity cannot be negative</string>

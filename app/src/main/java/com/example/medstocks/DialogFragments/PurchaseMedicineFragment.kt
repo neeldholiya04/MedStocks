@@ -23,7 +23,7 @@ import java.util.Locale
 
 /**
  * Restocks a medicine. An expiry that already exists tops up that batch; a new
- * expiry creates a new batch under the same medicine and company.
+ * expiry creates a new batch under the same medicine.
  */
 class PurchaseMedicineFragment : BottomSheetDialogFragment() {
 
@@ -42,12 +42,10 @@ class PurchaseMedicineFragment : BottomSheetDialogFragment() {
         val args = arguments
         val medicineId = args?.getString("medicineId").orEmpty()
         val medicineName = args?.getString("medicineName").orEmpty()
-        val companyName = args?.getString("medicineCompanyName").orEmpty()
 
         loadExistingMedicines(medicineId)
 
-        view.findViewById<TextView>(R.id.purchaseMedicineTitle).text =
-            if (companyName.isBlank()) medicineName else "$medicineName ($companyName)"
+        view.findViewById<TextView>(R.id.purchaseMedicineTitle).text = medicineName
 
         val expiryLayout = view.findViewById<TextInputLayout>(R.id.medicineExpiryDateLayout)
         val quantityLayout = view.findViewById<TextInputLayout>(R.id.medicineQuantityLayout)
@@ -74,7 +72,7 @@ class PurchaseMedicineFragment : BottomSheetDialogFragment() {
                 return@setOnClickListener
             }
 
-            val existingBatch = findExistingBatch(medicineName, expiry, companyName)
+            val existingBatch = findExistingBatch(medicineName, expiry)
             if (existingBatch != null) {
                 val newQuantity = existingBatch.quantity + quantity
                 UpdateMedicineQuantityInDB()
@@ -129,14 +127,12 @@ class PurchaseMedicineFragment : BottomSheetDialogFragment() {
         medicineStream.stop()
     }
 
-    private fun findExistingBatch(name: String, expiryDate: String, companyName: String): Medicine? {
+    private fun findExistingBatch(name: String, expiryDate: String): Medicine? {
         val targetName = InventorySorter.normalize(name)
-        val targetCompany = InventorySorter.normalize(companyName)
         val targetExpiry = normalizeDate(expiryDate)
 
         return existingMedicines.find { medicine ->
             InventorySorter.normalize(medicine.name) == targetName &&
-                InventorySorter.normalize(medicine.companyName) == targetCompany &&
                 normalizeDate(medicine.expiryDate) == targetExpiry
         }
     }

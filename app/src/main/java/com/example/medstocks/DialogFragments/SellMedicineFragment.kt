@@ -33,7 +33,6 @@ class SellMedicineFragment : BottomSheetDialogFragment() {
         val args = arguments
         val medicineId = args?.getString("medicineId").orEmpty()
         val medicineName = args?.getString("medicineName").orEmpty()
-        val companyName = args?.getString("companyName").orEmpty()
         val expiryDate = args?.getString("expiryDate").orEmpty()
         val available = args?.getString("medicineQuantity")?.toLongOrNull() ?: 0L
         val pricePerUnit = args?.getDouble("medicinePrice") ?: 0.0
@@ -50,7 +49,7 @@ class SellMedicineFragment : BottomSheetDialogFragment() {
         val quantityLayout = view.findViewById<TextInputLayout>(R.id.sellQuantityLayout)
         val quantityInput = view.findViewById<TextInputEditText>(R.id.medicineQuantityInput)
 
-        titleView.text = if (companyName.isBlank()) medicineName else "$medicineName ($companyName)"
+        titleView.text = medicineName
         availableView.text = "$available units"
         priceView.text = Money.format(pricePerUnit)
 
@@ -100,7 +99,7 @@ class SellMedicineFragment : BottomSheetDialogFragment() {
                 note = "",
                 medicineId = medicineId,
                 medicineName = medicineName,
-                companyName = companyName,
+                companyName = "",
                 expiryDate = expiryDate,
                 quantity = quantity,
                 pricePerUnit = pricePerUnit

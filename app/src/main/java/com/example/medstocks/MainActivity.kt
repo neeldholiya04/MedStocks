@@ -351,7 +351,6 @@ class MainActivity :
             arguments = Bundle().apply {
                 putString("medicineId", medicine.id)
                 putString("medicineName", medicine.name)
-                putString("companyName", medicine.companyName)
                 putString("expiryDate", medicine.expiryDate)
                 putLong("availableQuantity", medicine.quantity)
                 putDouble("pricePerUnit", medicine.pricePerUnit)
@@ -364,7 +363,6 @@ class MainActivity :
             arguments = Bundle().apply {
                 putString("medicineId", medicine.id)
                 putString("medicineName", medicine.name)
-                putString("companyName", medicine.companyName)
                 putString("expiryDate", medicine.expiryDate)
                 putString("medicineQuantity", medicine.quantity.toString())
                 putDouble("medicinePrice", medicine.pricePerUnit)
@@ -378,7 +376,6 @@ class MainActivity :
                 putString("medicineId", medicine.id)
                 putString("medicineQuantity", medicine.quantity.toString())
                 putString("medicineName", medicine.name)
-                putString("medicineCompanyName", medicine.companyName)
             }
         }.show(supportFragmentManager, "PurchaseMedicineDialog")
     }

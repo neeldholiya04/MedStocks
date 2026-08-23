@@ -39,7 +39,6 @@ class AddNewMedicineDialog : BottomSheetDialogFragment() {
         val priceLayout = view.findViewById<TextInputLayout>(R.id.medicinePriceLayout)
 
         val nameInput = view.findViewById<TextInputEditText>(R.id.medicineNameInput)
-        val companyInput = view.findViewById<TextInputEditText>(R.id.medicineCompanyInput)
         val quantityInput = view.findViewById<TextInputEditText>(R.id.medicineQuantityInput)
         val priceInput = view.findViewById<TextInputEditText>(R.id.medicinePriceInput)
         expiryInput = view.findViewById(R.id.medicineExpiryDateInput)
@@ -49,7 +48,6 @@ class AddNewMedicineDialog : BottomSheetDialogFragment() {
 
         view.findViewById<MaterialButton>(R.id.saveNewMedicineButton).setOnClickListener {
             val name = nameInput.text?.toString()?.trim().orEmpty()
-            val company = companyInput.text?.toString()?.trim().orEmpty()
             val expiry = expiryInput.text?.toString()?.trim().orEmpty()
             val quantity = quantityInput.text?.toString()?.trim()?.toLongOrNull()
             val price = priceInput.text?.toString()?.trim()?.toDoubleOrNull()
@@ -72,13 +70,13 @@ class AddNewMedicineDialog : BottomSheetDialogFragment() {
                 priceLayout.error = getString(R.string.error_price_required)
                 return@setOnClickListener
             }
-            if (isDuplicateBatch(name, expiry, company)) {
+            if (isDuplicateBatch(name, expiry)) {
                 expiryLayout.error = getString(R.string.error_duplicate_batch)
                 return@setOnClickListener
             }
 
             AddMedicineToDB().addMedicineToDB(
-                Medicine(generateUniqueId(), name, quantity, expiry, company, price)
+                Medicine(generateUniqueId(), name, quantity, expiry, "", price)
             )
             Toast.makeText(requireContext(), R.string.medicine_added, Toast.LENGTH_SHORT).show()
             dismiss()
@@ -107,15 +105,13 @@ class AddNewMedicineDialog : BottomSheetDialogFragment() {
         medicineStream.stop()
     }
 
-    /** Same medicine, company and expiry means the user meant "Purchase", not "Add". */
-    private fun isDuplicateBatch(name: String, expiryDate: String, companyName: String): Boolean {
+    /** Same medicine and expiry means the user meant "Purchase", not "Add". */
+    private fun isDuplicateBatch(name: String, expiryDate: String): Boolean {
         val targetName = InventorySorter.normalize(name)
-        val targetCompany = InventorySorter.normalize(companyName)
         val targetExpiry = normalizeDate(expiryDate)
 
         return existingMedicines.any { medicine ->
             InventorySorter.normalize(medicine.name) == targetName &&
-                InventorySorter.normalize(medicine.companyName) == targetCompany &&
                 normalizeDate(medicine.expiryDate) == targetExpiry
         }
     }

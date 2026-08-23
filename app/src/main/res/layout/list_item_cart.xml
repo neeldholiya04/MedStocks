@@ -33,7 +33,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="@string/medicine_name_company" />
+                    android:text="@string/medicine_name_sample" />
 
                 <TextView
                     android:id="@+id/cartItemExpiryDate"
@@ -113,7 +113,7 @@
                 android:maxLines="1"
                 android:singleLine="true"
                 android:textColor="@color/textPrimary"
-                android:textSize="15sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton

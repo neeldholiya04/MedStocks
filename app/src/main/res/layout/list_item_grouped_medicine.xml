@@ -54,17 +54,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="@string/medicine_name_company" />
-
-                <TextView
-                    android:id="@+id/companyName"
-                    style="@style/Text.MedStocks.Caption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="@string/col_company" />
+                    android:text="@string/medicine_name_sample" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"

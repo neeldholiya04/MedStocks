@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="@string/medicine_name_company" />
+                android:text="@string/medicine_name_sample" />
 
             <TextView
                 android:id="@+id/cartExpiryDateView"

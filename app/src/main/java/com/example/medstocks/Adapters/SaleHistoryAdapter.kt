@@ -94,10 +94,8 @@ class SaleHistoryAdapter(
             val lineView = LayoutInflater.from(context)
                 .inflate(R.layout.list_item_sale_line, holder.linesContainer, false)
             lineView.findViewById<TextView>(R.id.saleLineName).text = line.medicineName
-            lineView.findViewById<TextView>(R.id.saleLineMeta).text = buildString {
-                if (line.companyName.isNotBlank()) append(line.companyName).append(" • ")
-                append("Exp ").append(DateUtils.normalizeForDisplay(line.expiryDate))
-            }
+            lineView.findViewById<TextView>(R.id.saleLineMeta).text =
+                "Exp " + DateUtils.normalizeForDisplay(line.expiryDate)
             lineView.findViewById<TextView>(R.id.saleLineQuantity).text =
                 "${line.quantity} × ${Money.format(line.pricePerUnit)}"
             lineView.findViewById<TextView>(R.id.saleLineTotal).text = Money.format(line.lineTotal)

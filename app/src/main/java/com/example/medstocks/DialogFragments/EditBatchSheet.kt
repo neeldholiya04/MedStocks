@@ -21,9 +21,9 @@ import java.util.Calendar
 import java.util.Locale
 
 /**
- * Corrects an existing batch in place: name, company, expiry, quantity and price.
- * Editing the name or company moves the batch to a different card, which is the
- * point when a batch was filed under the wrong medicine.
+ * Corrects an existing batch in place: name, expiry, quantity and price.
+ * Renaming moves the batch under a different medicine, which is the point when
+ * a batch was filed against the wrong one.
  */
 class EditBatchSheet : BottomSheetDialogFragment() {
 
@@ -46,13 +46,11 @@ class EditBatchSheet : BottomSheetDialogFragment() {
         val priceLayout = view.findViewById<TextInputLayout>(R.id.editPriceLayout)
 
         val nameInput = view.findViewById<TextInputEditText>(R.id.editNameInput)
-        val companyInput = view.findViewById<TextInputEditText>(R.id.editCompanyInput)
         val quantityInput = view.findViewById<TextInputEditText>(R.id.editQuantityInput)
         val priceInput = view.findViewById<TextInputEditText>(R.id.editPriceInput)
         expiryInput = view.findViewById(R.id.editExpiryInput)
 
         nameInput.setText(original.name)
-        companyInput.setText(original.companyName)
         expiryInput.setText(DateUtils.normalizeForDisplay(original.expiryDate))
         quantityInput.setText(original.quantity.toString())
         priceInput.setText(String.format(Locale.getDefault(), "%.2f", original.pricePerUnit))
@@ -62,7 +60,6 @@ class EditBatchSheet : BottomSheetDialogFragment() {
 
         view.findViewById<MaterialButton>(R.id.saveBatchButton).setOnClickListener {
             val name = nameInput.text?.toString()?.trim().orEmpty()
-            val company = companyInput.text?.toString()?.trim().orEmpty()
             val expiry = expiryInput.text?.toString()?.trim().orEmpty()
             val quantity = quantityInput.text?.toString()?.trim()?.toLongOrNull()
             val price = priceInput.text?.toString()?.trim()?.toDoubleOrNull()
@@ -86,13 +83,13 @@ class EditBatchSheet : BottomSheetDialogFragment() {
                 priceLayout.error = getString(R.string.error_price_required)
                 return@setOnClickListener
             }
-            if (collidesWithAnotherBatch(original.id, name, expiry, company)) {
+            if (collidesWithAnotherBatch(original.id, name, expiry)) {
                 expiryLayout.error = getString(R.string.error_duplicate_batch)
                 return@setOnClickListener
             }
 
             UpdateMedicineInDB().updateMedicineInDB(
-                Medicine(original.id, name, quantity, expiry, company, price)
+                Medicine(original.id, name, quantity, expiry, original.companyName, price)
             )
             Toast.makeText(requireContext(), R.string.batch_updated, Toast.LENGTH_SHORT).show()
             dismiss()
@@ -120,21 +117,14 @@ class EditBatchSheet : BottomSheetDialogFragment() {
         })
     }
 
-    /** A different batch must not already hold this medicine + company + expiry. */
-    private fun collidesWithAnotherBatch(
-        ownId: String,
-        name: String,
-        expiryDate: String,
-        companyName: String
-    ): Boolean {
+    /** A different batch must not already hold this medicine + expiry. */
+    private fun collidesWithAnotherBatch(ownId: String, name: String, expiryDate: String): Boolean {
         val targetName = InventorySorter.normalize(name)
-        val targetCompany = InventorySorter.normalize(companyName)
         val targetExpiry = normalizeDate(expiryDate)
 
         return existingMedicines.any { medicine ->
             medicine.id != ownId &&
                 InventorySorter.normalize(medicine.name) == targetName &&
-                InventorySorter.normalize(medicine.companyName) == targetCompany &&
                 normalizeDate(medicine.expiryDate) == targetExpiry
         }
     }

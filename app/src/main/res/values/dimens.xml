@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Table column widths. The header row and the data rows both read these,
+         so the two can never drift out of alignment. -->
+    <dimen name="col_medicine_width">156dp</dimen>
+    <dimen name="col_company_width">120dp</dimen>
+    <dimen name="col_expiry_width">112dp</dimen>
+    <dimen name="col_qty_width">64dp</dimen>
+    <dimen name="col_price_width">92dp</dimen>
+    <dimen name="col_value_width">96dp</dimen>
+    <dimen name="col_actions_width">56dp</dimen>
+
+    <dimen name="table_row_padding">12dp</dimen>
+    <dimen name="screen_gutter">16dp</dimen>
+</resources>

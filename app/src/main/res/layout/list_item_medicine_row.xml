@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tableRowRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/table_row_padding"
+    android:paddingEnd="@dimen/table_row_padding"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="@dimen/col_medicine_width"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingEnd="8dp">
+
+        <View
+            android:id="@+id/rowStatusStripe"
+            android:layout_width="3dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="8dp"
+            android:background="@color/success" />
+
+        <TextView
+            android:id="@+id/rowMedicineName"
+            style="@style/Text.MedStocks.TableCell"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/textPrimary"
+            android:textStyle="bold"
+            android:text="@string/col_medicine" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/rowCompany"
+        style="@style/Text.MedStocks.TableCell"
+        android:layout_width="@dimen/col_company_width"
+        android:layout_height="wrap_content"
+        android:paddingEnd="8dp"
+        android:text="@string/col_company" />
+
+    <TextView
+        android:id="@+id/rowExpiry"
+        style="@style/Text.MedStocks.TableCell"
+        android:layout_width="@dimen/col_expiry_width"
+        android:layout_height="wrap_content"
+        android:paddingEnd="8dp"
+        android:text="@string/col_expiry" />
+
+    <TextView
+        android:id="@+id/rowQuantity"
+        style="@style/Text.MedStocks.TableCell"
+        android:layout_width="@dimen/col_qty_width"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:textColor="@color/textPrimary"
+        android:textStyle="bold"
+        android:text="@string/col_qty" />
+
+    <TextView
+        android:id="@+id/rowPrice"
+        style="@style/Text.MedStocks.TableCell"
+        android:layout_width="@dimen/col_price_width"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:text="@string/price_sample" />
+
+    <TextView
+        android:id="@+id/rowValue"
+        style="@style/Text.MedStocks.TableCell"
+        android:layout_width="@dimen/col_value_width"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:textColor="@color/primary"
+        android:textStyle="bold"
+        android:text="@string/price_sample" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/rowActionsButton"
+        style="@style/Widget.MedStocks.Button.Icon"
+        android:layout_width="@dimen/col_actions_width"
+        android:layout_height="40dp"
+        android:contentDescription="@string/col_actions"
+        app:icon="@drawable/ic_more_vert"
+        app:iconTint="@color/textSecondary" />
+
+</LinearLayout>

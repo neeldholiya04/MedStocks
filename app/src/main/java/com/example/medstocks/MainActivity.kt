@@ -74,6 +74,8 @@ class MainActivity :
     private var viewMode: ViewMode = ViewMode.CARDS
     private var hasLoaded: Boolean = false
 
+    private val medicineStream = GetMedicinesFromDB()
+
     private var loaderAnimator: ValueAnimator? = null
     private var loaderFillDrawable: ClipDrawable? = null
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -112,6 +114,7 @@ class MainActivity :
     override fun onDestroy() {
         super.onDestroy()
         CartManager.removeListener(this)
+        medicineStream.stop()
         stopLoaderAnimation()
     }
 
@@ -201,7 +204,7 @@ class MainActivity :
 
     private fun loadMedicines() {
         showLoader()
-        GetMedicinesFromDB().getMedicinesFromDB(object : GetMedicinesFromDB.onMedicinesLoadedListener {
+        medicineStream.getMedicinesFromDB(object : GetMedicinesFromDB.onMedicinesLoadedListener {
             override fun onMedicinesLoaded(medicines: ArrayList<Medicine>) {
                 mainHandler.post {
                     hideLoader()

@@ -34,12 +34,6 @@
 
     <style name="Theme.MedStocks" parent="Base.Theme.MedStocks" />
 
-    <!-- Dialog fragments slide up from the bottom -->
-    <style name="DialogAnimation">
-        <item name="android:windowEnterAnimation">@anim/slide_up</item>
-        <item name="android:windowExitAnimation">@anim/slide_down</item>
-    </style>
-
     <style name="Theme.MedStocks.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="alertDialogStyle">@style/MedStocks.AlertDialog.Body</item>
         <item name="buttonBarPositiveButtonStyle">@style/MedStocks.AlertDialog.PositiveButton</item>

@@ -3,35 +3,48 @@ package com.example.medstocks.FirebaseOperations
 import com.example.medstocks.Models.Medicine
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 
+/**
+ * Streams the Medicines node. Callers keep the instance around and call [stop]
+ * when their screen goes away, otherwise the realtime listener outlives it.
+ */
 class GetMedicinesFromDB {
+
+    private var dbRef: DatabaseReference? = null
+    private var listener: ValueEventListener? = null
+
     constructor()
 
     fun getMedicinesFromDB(callback: onMedicinesLoadedListener) {
-        // get medicines from realtime database...
+        stop()
 
-        val medicines = ArrayList<Medicine>()
-        val dbRef = FirebaseDatabase.getInstance().getReference("Medicines")
-        dbRef.addValueEventListener(object : ValueEventListener {
+        val reference = FirebaseDatabase.getInstance().getReference("Medicines")
+        val valueListener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                medicines.clear()
-                for(medicineSnapshot in snapshot.children){
-                    val medicine = medicineSnapshot.getValue(Medicine::class.java)
-                    medicines.add(medicine!!)
+                val medicines = ArrayList<Medicine>()
+                for (medicineSnapshot in snapshot.children) {
+                    medicineSnapshot.getValue(Medicine::class.java)?.let(medicines::add)
                 }
-
-                // sort fetched medicines in alphabetical order and also ignore the case sensitive ness in their namee that is A and a is same...
-                medicines.sortWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
-
                 callback.onMedicinesLoaded(medicines)
             }
+
             override fun onCancelled(error: DatabaseError) {
-                // Notify caller about failure so loader can be hidden and appropriate UI shown
                 callback.onMedicinesLoadFailed(error.message)
             }
-        })
+        }
+
+        reference.addValueEventListener(valueListener)
+        dbRef = reference
+        listener = valueListener
+    }
+
+    fun stop() {
+        listener?.let { dbRef?.removeEventListener(it) }
+        listener = null
+        dbRef = null
     }
 
     interface onMedicinesLoadedListener {

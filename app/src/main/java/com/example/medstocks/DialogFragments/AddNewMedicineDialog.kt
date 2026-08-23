@@ -1,224 +1,150 @@
 package com.example.medstocks.DialogFragments
 
 import android.app.DatePickerDialog
-import android.app.Dialog
 import android.os.Bundle
 import android.util.Log
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
-import android.widget.Button
-import android.widget.EditText
 import android.widget.Toast
-import androidx.fragment.app.DialogFragment
 import com.example.medstocks.FirebaseOperations.AddMedicineToDB
 import com.example.medstocks.FirebaseOperations.GetMedicinesFromDB
 import com.example.medstocks.Models.Medicine
 import com.example.medstocks.R
+import com.example.medstocks.Utils.InventorySorter
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import java.util.Calendar
 import java.util.Locale
 
-class AddNewMedicineDialog : DialogFragment() {
+class AddNewMedicineDialog : BottomSheetDialogFragment() {
 
-    lateinit var medicineExpiryDateInput: EditText
-    private var existingMedicines: ArrayList<Medicine> = ArrayList()
+    private lateinit var expiryInput: TextInputEditText
+    private val medicineStream = GetMedicinesFromDB()
+    private var existingMedicines: List<Medicine> = emptyList()
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         val view = inflater.inflate(R.layout.fragment_add_new_medicine_dialog, container, false)
-        val dialog = dialog
-        if (dialog != null) {
-            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        }
-
         loadExistingMedicines()
 
-        val medicineNameInput = view.findViewById<EditText>(R.id.medicineNameInput)
-        val medicineCompanyNameInput = view.findViewById<EditText>(R.id.medicineCompanyInput)
-        val medicinePriceInput = view.findViewById<EditText>(R.id.medicinePriceInput)
-        medicineExpiryDateInput = view.findViewById(R.id.medicineExpiryDateInput)
-        val medicineQuantityInput = view.findViewById<EditText>(R.id.medicineQuantityInput)
-        val saveNewMedicineButton = view.findViewById<Button>(R.id.saveNewMedicineButton)
+        val nameLayout = view.findViewById<TextInputLayout>(R.id.medicineNameLayout)
+        val expiryLayout = view.findViewById<TextInputLayout>(R.id.medicineExpiryDateLayout)
+        val quantityLayout = view.findViewById<TextInputLayout>(R.id.medicineQuantityLayout)
+        val priceLayout = view.findViewById<TextInputLayout>(R.id.medicinePriceLayout)
 
-        medicineExpiryDateInput.setOnClickListener {
-            showDatePickerDialog()
+        val nameInput = view.findViewById<TextInputEditText>(R.id.medicineNameInput)
+        val companyInput = view.findViewById<TextInputEditText>(R.id.medicineCompanyInput)
+        val quantityInput = view.findViewById<TextInputEditText>(R.id.medicineQuantityInput)
+        val priceInput = view.findViewById<TextInputEditText>(R.id.medicinePriceInput)
+        expiryInput = view.findViewById(R.id.medicineExpiryDateInput)
+
+        expiryInput.setOnClickListener { showDatePickerDialog(expiryLayout) }
+        expiryLayout.setStartIconOnClickListener { showDatePickerDialog(expiryLayout) }
+
+        view.findViewById<MaterialButton>(R.id.saveNewMedicineButton).setOnClickListener {
+            val name = nameInput.text?.toString()?.trim().orEmpty()
+            val company = companyInput.text?.toString()?.trim().orEmpty()
+            val expiry = expiryInput.text?.toString()?.trim().orEmpty()
+            val quantity = quantityInput.text?.toString()?.trim()?.toLongOrNull()
+            val price = priceInput.text?.toString()?.trim()?.toDoubleOrNull()
+
+            listOf(nameLayout, expiryLayout, quantityLayout, priceLayout).forEach { it.error = null }
+
+            if (name.isEmpty()) {
+                nameLayout.error = getString(R.string.error_name_required)
+                return@setOnClickListener
+            }
+            if (expiry.isEmpty()) {
+                expiryLayout.error = getString(R.string.error_expiry_required)
+                return@setOnClickListener
+            }
+            if (quantity == null || quantity <= 0L) {
+                quantityLayout.error = getString(R.string.error_quantity_required)
+                return@setOnClickListener
+            }
+            if (price == null || price < 0.0) {
+                priceLayout.error = getString(R.string.error_price_required)
+                return@setOnClickListener
+            }
+            if (isDuplicateBatch(name, expiry, company)) {
+                expiryLayout.error = getString(R.string.error_duplicate_batch)
+                return@setOnClickListener
+            }
+
+            AddMedicineToDB().addMedicineToDB(
+                Medicine(generateUniqueId(), name, quantity, expiry, company, price)
+            )
+            Toast.makeText(requireContext(), R.string.medicine_added, Toast.LENGTH_SHORT).show()
+            dismiss()
         }
 
-        saveNewMedicineButton.setOnClickListener {
-            val medicineName = medicineNameInput.text.toString().trim()
-            val medicineCompanyName = medicineCompanyNameInput.text.toString().trim()
-            val medicinePriceText = medicinePriceInput.text.toString().trim()
-            val medicineExpiryDate = medicineExpiryDateInput.text.toString().trim()
-            val medicineQuantityText = medicineQuantityInput.text.toString().trim()
-
-            // Validation
-            if (medicineName.isEmpty()) {
-                Toast.makeText(requireContext(), "Please enter medicine name", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (medicineExpiryDate.isEmpty()) {
-                Toast.makeText(requireContext(), "Please select expiry date", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (medicineQuantityText.isEmpty()) {
-                Toast.makeText(requireContext(), "Please enter quantity", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (medicinePriceText.isEmpty()) {
-                Toast.makeText(requireContext(), "Please enter price per unit", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            try {
-                val medicineQuantity = medicineQuantityText.toLong()
-                val medicinePrice = medicinePriceText.toDouble()
-
-                if (medicineQuantity <= 0) {
-                    Toast.makeText(requireContext(), "Quantity must be greater than 0", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-
-                if (medicinePrice < 0.0) {
-                    Toast.makeText(requireContext(), "Price cannot be negative", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-
-                if (checkExactDuplicate(medicineName, medicineExpiryDate, medicineCompanyName)) {
-                    Toast.makeText(
-                        requireContext(),
-                        "This medicine with same expiry date already exists. Use Purchase to add quantity.",
-                        Toast.LENGTH_LONG
-                    ).show()
-                    return@setOnClickListener
-                }
-
-                val uniqueId = generateUniqueId()
-                val medicine = Medicine(
-                    uniqueId,
-                    medicineName,
-                    medicineQuantity,
-                    medicineExpiryDate,
-                    medicineCompanyName,
-                    medicinePrice
-                )
-
-                AddMedicineToDB().addMedicineToDB(medicine)
-                Toast.makeText(requireContext(), "Medicine added successfully", Toast.LENGTH_SHORT).show()
-                dismiss()
-
-            } catch (e: NumberFormatException) {
-                Toast.makeText(requireContext(), "Please enter a valid quantity or price", Toast.LENGTH_SHORT).show()
-            }
-        }
+        view.findViewById<MaterialButton>(R.id.cancelNewMedicineButton).setOnClickListener { dismiss() }
 
         return view
     }
 
     private fun loadExistingMedicines() {
-        val getMedicinesFromDB = GetMedicinesFromDB()
-        getMedicinesFromDB.getMedicinesFromDB(object : GetMedicinesFromDB.onMedicinesLoadedListener {
+        medicineStream.getMedicinesFromDB(object : GetMedicinesFromDB.onMedicinesLoadedListener {
             override fun onMedicinesLoaded(medicines: ArrayList<Medicine>) {
                 existingMedicines = medicines
             }
 
             override fun onMedicinesLoadFailed(errorMessage: String) {
-                // Handle failure to fetch medicines gracefully
-                Toast.makeText(requireContext(), "Failed to load medicines: $errorMessage", Toast.LENGTH_LONG).show()
-                Log.e("GetMedicinesFromDB", "onMedicinesLoadFailed: $errorMessage")
-                // existingMedicines remains an empty list so checks relying on it won't crash
+                Log.e("AddNewMedicineDialog", "Could not load medicines: $errorMessage")
+                // Leaving the list empty only skips the duplicate check; saving still works.
             }
         })
     }
 
-    /**
-     * Checks if a medicine with the exact same name, expiry date, and company already exists
-     * Comparison is case-insensitive and trims whitespace
-     */
-    private fun checkExactDuplicate(name: String, expiryDate: String, companyName: String): Boolean {
-        val normalizedName = normalizeName(name)
-        val normalizedCompany = normalizeName(companyName)
-        val normalizedExpiry = normalizeDate(expiryDate)
-
-        return existingMedicines.any { medicine ->
-            normalizeName(medicine.name) == normalizedName &&
-                    normalizeDate(medicine.expiryDate) == normalizedExpiry &&
-                    normalizeName(medicine.companyName) == normalizedCompany
-        }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        medicineStream.stop()
     }
 
-    private fun normalizeName(name: String): String {
-        return name.trim()
-            .lowercase(Locale.getDefault())
-            .replace(Regex("\\s+"), " ")
-            .replace(Regex("[^a-z0-9\\s]"), "")
+    /** Same medicine, company and expiry means the user meant "Purchase", not "Add". */
+    private fun isDuplicateBatch(name: String, expiryDate: String, companyName: String): Boolean {
+        val targetName = InventorySorter.normalize(name)
+        val targetCompany = InventorySorter.normalize(companyName)
+        val targetExpiry = normalizeDate(expiryDate)
+
+        return existingMedicines.any { medicine ->
+            InventorySorter.normalize(medicine.name) == targetName &&
+                InventorySorter.normalize(medicine.companyName) == targetCompany &&
+                normalizeDate(medicine.expiryDate) == targetExpiry
+        }
     }
 
     private fun normalizeDate(date: String): String {
         val parts = date.split("/", "-", ".")
         if (parts.size == 3) {
-            val day = parts[0].padStart(2, '0')
-            val month = parts[1].padStart(2, '0')
-            val year = parts[2]
-            return "$day$month$year"
+            return parts[0].padStart(2, '0') + parts[1].padStart(2, '0') + parts[2]
         }
         return date.trim()
     }
 
-    override fun onStart() {
-        super.onStart()
-
-        val dialog: Dialog? = dialog
-
-        if (dialog != null) {
-            val window = dialog.window
-            if (window != null) {
-                window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-                window.setGravity(Gravity.CENTER)
-
-                val params = window.attributes
-                params.width = WindowManager.LayoutParams.MATCH_PARENT
-                params.height = WindowManager.LayoutParams.WRAP_CONTENT
-                params.horizontalMargin = 0f
-                params.verticalMargin = 0f
-
-                window.attributes = params
-                window.setWindowAnimations(R.style.DialogAnimation)
-            }
-        }
-    }
-
-    private fun showDatePickerDialog() {
-        val calendar: Calendar = Calendar.getInstance()
-        val year = calendar.get(Calendar.YEAR)
-        val month = calendar.get(Calendar.MONTH)
-        val day = calendar.get(Calendar.DAY_OF_MONTH)
-
-        val datePickerDialog = DatePickerDialog(
+    private fun showDatePickerDialog(expiryLayout: TextInputLayout) {
+        val calendar = Calendar.getInstance()
+        val picker = DatePickerDialog(
             requireContext(),
-            { _, selectedYear, selectedMonth, selectedDay ->
-                val formattedDate = String.format("%02d/%02d/%d", selectedDay, selectedMonth + 1, selectedYear)
-                medicineExpiryDateInput.setText(formattedDate)
+            { _, year, month, day ->
+                expiryLayout.error = null
+                expiryInput.setText(
+                    String.format(Locale.getDefault(), "%02d/%02d/%d", day, month + 1, year)
+                )
             },
-            year,
-            month,
-            day
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
         )
-
-        datePickerDialog.datePicker.minDate = System.currentTimeMillis()
-
-        datePickerDialog.show()
+        picker.datePicker.minDate = System.currentTimeMillis()
+        picker.show()
     }
 
-    private fun generateUniqueId(): String {
-        val random = (1000..9999).random()
-        val timestamp = System.currentTimeMillis()
-        return "${random}_${timestamp}"
-    }
+    private fun generateUniqueId(): String = "${(1000..9999).random()}_${System.currentTimeMillis()}"
 }

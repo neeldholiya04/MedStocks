@@ -126,4 +126,34 @@
     <string name="qty_hint">Quantity to sell</string>
     <string name="decrease">Decrease quantity</string>
     <string name="increase">Increase quantity</string>
+    <!-- Add / purchase medicine -->
+    <string name="add_medicine_subtitle">Create the first batch of a new medicine.</string>
+    <string name="field_medicine_name">Medicine name</string>
+    <string name="field_company">Company</string>
+    <string name="field_expiry">Expiry date</string>
+    <string name="field_quantity">Quantity</string>
+    <string name="field_price">Price per unit</string>
+    <string name="field_price_optional">Price (optional)</string>
+    <string name="save_medicine">Save medicine</string>
+    <string name="medicine_added">Medicine added</string>
+    <string name="medicine_deleted">Batch deleted</string>
+    <string name="added_to_cart">Added to cart</string>
+    <string name="line_total_label">Line total</string>
+    <string name="purchase_title">Purchase stock</string>
+    <string name="purchase_subtitle">Restock this medicine.</string>
+    <string name="purchase_hint">An expiry that already exists tops up that batch. A new expiry creates a new batch.</string>
+    <string name="batch_topped_up">Batch topped up. New quantity: %1$d</string>
+    <string name="batch_created">New batch created with %1$d units</string>
+    <string name="delete_batch_title">Delete this batch?</string>
+    <string name="delete_batch_body">This cannot be undone.</string>
+    <string name="delete_batch_confirm">%1$s will be removed from the inventory. This cannot be undone.</string>
+
+    <!-- Validation -->
+    <string name="error_name_required">Enter a medicine name</string>
+    <string name="error_expiry_required">Pick an expiry date</string>
+    <string name="error_quantity_required">Enter a quantity of at least 1</string>
+    <string name="error_price_required">Enter a valid price</string>
+    <string name="error_duplicate_batch">This batch already exists. Use Purchase to add quantity.</string>
+    <string name="error_stock_limit">Only %1$d in stock</string>
+    <string name="error_medicine_missing">Medicine details are unavailable. Try again.</string>
 </resources>

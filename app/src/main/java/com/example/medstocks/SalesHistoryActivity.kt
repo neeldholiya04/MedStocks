@@ -41,6 +41,7 @@ class SalesHistoryActivity : AppCompatActivity() {
     private var searchQuery: String = ""
     private var hasLoaded: Boolean = false
 
+    private val salesStream = GetSalesFromDB()
     private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -89,7 +90,7 @@ class SalesHistoryActivity : AppCompatActivity() {
     }
 
     private fun loadSales() {
-        GetSalesFromDB().getSalesFromDB(object : GetSalesFromDB.OnSalesLoadedListener {
+        salesStream.getSalesFromDB(object : GetSalesFromDB.OnSalesLoadedListener {
             override fun onSalesLoaded(sales: ArrayList<SaleRecord>) {
                 mainHandler.post {
                     hasLoaded = true
@@ -145,6 +146,11 @@ class SalesHistoryActivity : AppCompatActivity() {
                 if (searching) R.string.empty_history_search_body else R.string.empty_history_body
             )
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        salesStream.stop()
     }
 
     companion object {

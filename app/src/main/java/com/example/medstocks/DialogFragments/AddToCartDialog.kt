@@ -1,77 +1,78 @@
 package com.example.medstocks.DialogFragments
 
-import android.app.Dialog
 import android.os.Bundle
-import android.view.Gravity
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
-import android.widget.Button
-import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.fragment.app.DialogFragment
 import com.example.medstocks.Models.CartItem
 import com.example.medstocks.R
 import com.example.medstocks.Utils.CartManager
+import com.example.medstocks.Utils.DateUtils
+import com.example.medstocks.Utils.Money
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 
-class AddToCartDialog : DialogFragment() {
+class AddToCartDialog : BottomSheetDialogFragment() {
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         val view = inflater.inflate(R.layout.fragment_add_to_cart_dialog, container, false)
-        val dialog = getDialog()
-        if (dialog != null) {
-            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        }
 
-        val bundle = arguments
-        val medicineId = bundle?.getString("medicineId") ?: ""
-        val medicineName = bundle?.getString("medicineName") ?: ""
-        val companyName = bundle?.getString("companyName") ?: ""
-        val expiryDate = bundle?.getString("expiryDate") ?: ""
-        val availableQuantity = bundle?.getLong("availableQuantity") ?: 0L
-        val pricePerUnit = bundle?.getDouble("pricePerUnit") ?: 0.0
+        val args = arguments
+        val medicineId = args?.getString("medicineId").orEmpty()
+        val medicineName = args?.getString("medicineName").orEmpty()
+        val companyName = args?.getString("companyName").orEmpty()
+        val expiryDate = args?.getString("expiryDate").orEmpty()
+        val availableQuantity = args?.getLong("availableQuantity") ?: 0L
+        val pricePerUnit = args?.getDouble("pricePerUnit") ?: 0.0
 
-        // Setup UI
-        val medicineNameView = view.findViewById<TextView>(R.id.cartMedicineNameView)
-        val expiryDateView = view.findViewById<TextView>(R.id.cartExpiryDateView)
-        val availableQuantityView = view.findViewById<TextView>(R.id.cartAvailableQuantityView)
-        val quantityInput = view.findViewById<EditText>(R.id.cartQuantityInput)
-        val addToCartButton = view.findViewById<Button>(R.id.addToCartButton)
-        val cancelButton = view.findViewById<Button>(R.id.cancelCartButton)
-        val priceView = view.findViewById<TextView?>(R.id.cartPriceView)
+        view.findViewById<TextView>(R.id.cartMedicineNameView).text =
+            if (companyName.isBlank()) medicineName else "$medicineName ($companyName)"
+        view.findViewById<TextView>(R.id.cartExpiryDateView).text =
+            "Expiry ${DateUtils.normalizeForDisplay(expiryDate)}"
+        view.findViewById<TextView>(R.id.cartAvailableQuantityView).text =
+            "$availableQuantity in stock"
+        view.findViewById<TextView>(R.id.cartPriceView).text =
+            "${Money.format(pricePerUnit)} / unit"
 
-        medicineNameView.text = "$medicineName ($companyName)"
-        expiryDateView.text = "Expiry: $expiryDate"
-        availableQuantityView.text = "Available: $availableQuantity"
-        priceView?.text = "Price: ₹${String.format("%.2f", pricePerUnit)}"
+        val lineTotalView = view.findViewById<TextView>(R.id.cartLineTotalView)
+        val quantityLayout = view.findViewById<TextInputLayout>(R.id.cartQuantityLayout)
+        val quantityInput = view.findViewById<TextInputEditText>(R.id.cartQuantityInput)
 
-        addToCartButton.setOnClickListener {
-            val quantityText = quantityInput.text.toString().trim()
+        lineTotalView.text = Money.format(0.0)
+        quantityInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) {
+                quantityLayout.error = null
+                val quantity = s?.toString()?.trim()?.toLongOrNull() ?: 0L
+                lineTotalView.text = Money.format(quantity * pricePerUnit)
+            }
+        })
 
-            if (quantityText.isEmpty()) {
-                Toast.makeText(requireContext(), "Please enter quantity", Toast.LENGTH_SHORT).show()
+        view.findViewById<MaterialButton>(R.id.addToCartButton).setOnClickListener {
+            val quantity = quantityInput.text?.toString()?.trim()?.toLongOrNull() ?: 0L
+
+            if (quantity <= 0L) {
+                quantityLayout.error = getString(R.string.error_quantity_required)
+                return@setOnClickListener
+            }
+            if (quantity > availableQuantity) {
+                quantityLayout.error = getString(R.string.error_stock_limit, availableQuantity)
                 return@setOnClickListener
             }
 
-            try {
-                val quantity = quantityText.toLong()
-
-                if (quantity <= 0) {
-                    Toast.makeText(requireContext(), "Quantity must be greater than 0", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-
-                if (quantity > availableQuantity) {
-                    Toast.makeText(requireContext(), "Not enough stock available", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-
-                val cartItem = CartItem(
+            val added = CartManager.addToCart(
+                CartItem(
                     medicineId = medicineId,
                     medicineName = medicineName,
                     companyName = companyName,
@@ -80,46 +81,19 @@ class AddToCartDialog : DialogFragment() {
                     quantityToSell = quantity,
                     pricePerUnit = pricePerUnit
                 )
+            )
 
-                val success = CartManager.addToCart(cartItem)
-                if (success) {
-                    Toast.makeText(requireContext(), "Added to cart", Toast.LENGTH_SHORT).show()
-                    dismiss()
-                } else {
-                    Toast.makeText(requireContext(), "Could not add to cart (stock limit)", Toast.LENGTH_SHORT).show()
-                }
-
-            } catch (e: NumberFormatException) {
-                Toast.makeText(requireContext(), "Please enter a valid quantity", Toast.LENGTH_SHORT).show()
+            if (added) {
+                Toast.makeText(requireContext(), R.string.added_to_cart, Toast.LENGTH_SHORT).show()
+                dismiss()
+            } else {
+                // The batch is already in the cart and the combined quantity overshoots stock.
+                quantityLayout.error = getString(R.string.error_stock_limit, availableQuantity)
             }
         }
 
-        cancelButton.setOnClickListener {
-            dismiss()
-        }
+        view.findViewById<MaterialButton>(R.id.cancelCartButton).setOnClickListener { dismiss() }
 
         return view
-    }
-
-    override fun onStart() {
-        super.onStart()
-
-        val dialog: Dialog? = dialog
-
-        if (dialog != null) {
-            val window = dialog.window
-            if (window != null) {
-                window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-                window.setGravity(Gravity.CENTER)
-
-                val params = window.attributes
-                params.width = WindowManager.LayoutParams.MATCH_PARENT
-                params.height = WindowManager.LayoutParams.WRAP_CONTENT
-                params.horizontalMargin = 0f
-                params.verticalMargin = 0f
-
-                window.setWindowAnimations(R.style.DialogAnimation)
-            }
-        }
     }
 }

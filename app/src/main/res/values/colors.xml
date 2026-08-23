@@ -52,7 +52,4 @@
     <!-- Lines -->
     <color name="outline">#E2E8F0</color>
     <color name="divider">#E5E7EB</color>
-
-    <!-- Legacy alias kept so older drawables keep resolving -->
-    <color name="lightBlue">#CCFBF1</color>
 </resources>

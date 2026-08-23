@@ -25,6 +25,7 @@ import com.example.medstocks.Adapters.MedicineTableAdapter
 import com.example.medstocks.DialogFragments.AddNewMedicineDialog
 import com.example.medstocks.DialogFragments.AddToCartDialog
 import com.example.medstocks.DialogFragments.DeleteMedicineDialog
+import com.example.medstocks.DialogFragments.EditBatchSheet
 import com.example.medstocks.DialogFragments.MedicineActionsSheet
 import com.example.medstocks.DialogFragments.PurchaseMedicineFragment
 import com.example.medstocks.DialogFragments.SellMedicineFragment
@@ -138,9 +139,7 @@ class MainActivity :
         medicineList.adapter = cardAdapter
 
         medicineTable = findViewById(R.id.medicineTable)
-        tableAdapter = MedicineTableAdapter(this) { medicine ->
-            MedicineActionsSheet.newInstance(medicine).show(supportFragmentManager, "MedicineActionsSheet")
-        }
+        tableAdapter = MedicineTableAdapter(this) { medicine -> onShowActions(medicine) }
         medicineTable.layoutManager = LinearLayoutManager(this)
         medicineTable.adapter = tableAdapter
 
@@ -345,6 +344,14 @@ class MainActivity :
                 putString("medicineCompanyName", medicine.companyName)
             }
         }.show(supportFragmentManager, "PurchaseMedicineDialog")
+    }
+
+    override fun onEdit(medicine: Medicine) {
+        EditBatchSheet.newInstance(medicine).show(supportFragmentManager, "EditBatchSheet")
+    }
+
+    override fun onShowActions(medicine: Medicine) {
+        MedicineActionsSheet.newInstance(medicine).show(supportFragmentManager, "MedicineActionsSheet")
     }
 
     override fun onDelete(medicine: Medicine) {

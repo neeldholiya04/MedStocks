@@ -119,8 +119,8 @@ class GroupedMedicineListAdapter(
                 .setOnClickListener { actions.onSell(medicine) }
             batchView.findViewById<MaterialButton>(R.id.batchPurchaseButton)
                 .setOnClickListener { actions.onPurchase(medicine) }
-            batchView.findViewById<MaterialButton>(R.id.batchDeleteButton)
-                .setOnClickListener { actions.onDelete(medicine) }
+            batchView.findViewById<MaterialButton>(R.id.batchMoreButton)
+                .setOnClickListener { actions.onShowActions(medicine) }
 
             holder.batchContainer.addView(batchView)
         }

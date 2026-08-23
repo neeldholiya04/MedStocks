@@ -49,6 +49,9 @@ class MedicineActionsSheet : BottomSheetDialogFragment() {
         view.findViewById<MaterialButton>(R.id.actionPurchase).setOnClickListener {
             handler?.onPurchase(medicine); dismiss()
         }
+        view.findViewById<MaterialButton>(R.id.actionEdit).setOnClickListener {
+            handler?.onEdit(medicine); dismiss()
+        }
         view.findViewById<MaterialButton>(R.id.actionDelete).setOnClickListener {
             handler?.onDelete(medicine); dismiss()
         }

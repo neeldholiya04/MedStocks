@@ -139,13 +139,13 @@
                 app:backgroundTint="@color/success" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/batchDeleteButton"
+                android:id="@+id/batchMoreButton"
                 style="@style/Widget.MedStocks.Button.Icon"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
-                android:contentDescription="@string/delete"
-                app:icon="@drawable/ic_delete"
-                app:iconTint="@color/danger" />
+                android:contentDescription="@string/col_actions"
+                app:icon="@drawable/ic_more_vert"
+                app:iconTint="@color/textSecondary" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

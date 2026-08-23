@@ -11,5 +11,9 @@ interface MedicineActionHandler {
     fun onAddToCart(medicine: Medicine)
     fun onSell(medicine: Medicine)
     fun onPurchase(medicine: Medicine)
+    fun onEdit(medicine: Medicine)
     fun onDelete(medicine: Medicine)
+
+    /** Opens the sheet holding the less-used actions (edit, delete). */
+    fun onShowActions(medicine: Medicine)
 }

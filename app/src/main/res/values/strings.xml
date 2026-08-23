@@ -156,4 +156,10 @@
     <string name="error_duplicate_batch">This batch already exists. Use Purchase to add quantity.</string>
     <string name="error_stock_limit">Only %1$d in stock</string>
     <string name="error_medicine_missing">Medicine details are unavailable. Try again.</string>
+    <string name="edit_batch_title">Edit batch</string>
+    <string name="edit_batch_subtitle">Correct the details of this batch.</string>
+    <string name="edit_batch_hint">Changing the name or company moves this batch under a different medicine.</string>
+    <string name="save_changes">Save changes</string>
+    <string name="batch_updated">Batch updated</string>
+    <string name="error_quantity_not_negative">Quantity cannot be negative</string>
 </resources>
